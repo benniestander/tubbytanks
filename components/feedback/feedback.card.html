@@ -1,0 +1,20 @@
+<!-- @dsCard group="Components" viewport="700x360" name="Feedback" subtitle="Badge, Tag, Toast, Tooltip" -->
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin></script>
+<script src="../../_ds_bundle.js"></script>
+<div id="root" style="padding:20px;display:flex;flex-direction:column;gap:18px;background:var(--surface)"></div>
+<script type="text/babel">
+const {Badge,Tag,Toast,Tooltip,IconButton}=window.TubbyTanksDesignSystem_4bde00;
+function Demo(){
+const [f,setF]=React.useState('plastic');
+return (<>
+<div style={{display:'flex',gap:10}}><Badge>10 Year Warranty</Badge><Badge tone="sun">Best Seller</Badge><Badge tone="navy">Rental</Badge></div>
+<div style={{display:'flex',gap:10}}><Tag active={f==='plastic'} onClick={()=>setF('plastic')}>Plastic</Tag><Tag active={f==='steel'} onClick={()=>setF('steel')}>Steel</Tag></div>
+<Toast message="Quote request sent!" onClose={()=>{}} />
+<Tooltip label="Add to compare"><IconButton icon="plus" label="Compare" variant="subtle"/></Tooltip>
+</>);
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>

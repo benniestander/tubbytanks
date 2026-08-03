@@ -1,0 +1,325 @@
+<!-- @dsCard group="Tank Shop" viewport="1180x1000" name="Know Your Size" subtitle="Household backup + rainwater harvesting calculator" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Know Your Size — Tubby Tanks</title>
+<meta name="description" content="Not sure what size water tank you need? Answer two quick questions for an instant recommendation for household backup or rainwater harvesting.">
+<link rel="canonical" href="https://tubbytanks.co.za/ui_kits/tank-shop/know-your-size.html">
+<link rel="icon" type="image/png" href="../../assets/logo-badge.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Know Your Size — Tubby Tanks">
+<meta property="og:description" content="Not sure what size water tank you need? Answer two quick questions for an instant recommendation for household backup or rainwater harvesting.">
+<meta property="og:image" content="https://tubbytanks.co.za/assets/logo-badge.png">
+<meta property="og:url" content="https://tubbytanks.co.za/ui_kits/tank-shop/know-your-size.html">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../partials/site-header-footer.css">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--mono:var(--font-body);--line:var(--card-border);--line-dark:rgba(246,248,247,0.14);--navy:#0A1428;--ink:#0D1B2E;--blue-deep:#0B4F9E;--blue:#1F6FEB;--blue-light:#6FB3FF;--sky:#EAF4FF;--sun:#FDC73A;--sun-deep:#F2A900;--grey:#5B6472;--grey-light:#90A0B5;--white:#FFFFFF;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',-apple-system,sans-serif;background:#fff;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;}
+.disp{font-family:'Fredoka',sans-serif;font-weight:700;}
+img{max-width:100%;display:block;}
+a{color:var(--blue);}
+.wrap{max-width:1100px;margin:0 auto;padding:0 28px;}
+.eyebrow{font-family:'Inter',sans-serif;font-weight:700;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--blue);}
+.hero{background:linear-gradient(180deg,var(--ink) 0%, var(--blue-deep) 100%);color:#fff;padding:56px 28px 90px;}
+.hero .wrap{max-width:720px;text-align:center;}
+.hero .eyebrow{color:var(--sun);}
+.hero h1{font-size:clamp(30px,4.5vw,44px);margin-top:12px;line-height:1.1;}
+.hero p{margin-top:16px;font-size:16px;color:#C9D9EE;}
+
+.calc-shell{max-width:900px;margin:-56px auto 0;position:relative;z-index:2;background:#fff;border-radius:20px;box-shadow:0 16px 40px rgba(11,20,40,0.14);padding:32px;}
+.tabs{display:flex;background:var(--sky);border-radius:999px;padding:5px;margin-bottom:24px;border:1px solid #DCEBFA;}
+.tab{flex:1;text-align:center;padding:11px 6px;font-size:14px;font-weight:700;border-radius:999px;cursor:pointer;border:none;background:transparent;color:var(--grey);font-family:inherit;}
+.tab.active{background:var(--blue);color:#fff;}
+.calc-body{display:grid;grid-template-columns:1fr;gap:16px;}
+.calc-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.field label{font-size:12.5px;font-weight:700;color:var(--navy);display:block;margin-bottom:6px;}
+.field input,.field select{width:100%;padding:12px;border:1px solid #DCEBFA;border-radius:10px;font-family:inherit;font-size:15px;background:var(--sky);color:var(--ink);}
+@media(max-width:640px){.field input,.field select{font-size:16px;}}
+.hint{font-size:12.5px;color:var(--grey-light);}
+.calc-result{margin-top:22px;padding:22px;background:var(--sky);border-radius:16px;display:flex;align-items:center;gap:20px;}
+.gauge{width:46px;height:64px;flex-shrink:0;}
+.result-text b{font-family:'Fredoka',sans-serif;font-size:28px;display:block;color:var(--blue-deep);}
+.result-text span{font-size:12.5px;color:var(--grey);}
+.calc-match{margin-top:14px;font-size:14px;color:var(--grey);}
+.calc-match strong{color:var(--navy);}
+.calc-cta{margin-top:18px;width:100%;justify-content:center;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--sun);color:var(--navy);font-weight:700;font-size:15px;border:none;cursor:pointer;padding:14px 26px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(255,201,60,0.35);font-family:inherit;}
+
+.guide{padding:80px 28px;max-width:1100px;margin:0 auto;}
+.guide h2{font-family:'Fredoka',sans-serif;font-size:clamp(24px,3.4vw,32px);color:var(--navy);margin-bottom:14px;text-align:center;}
+.guide p.lead{text-align:center;color:var(--grey);max-width:620px;margin:0 auto 40px;font-size:15.5px;}
+.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+@media(max-width:780px){.guide-grid{grid-template-columns:1fr;}}
+.guide-card{background:var(--sky);border:1px solid #DCEBFA;border-radius:16px;padding:24px;}
+.guide-card b{font-family:'Fredoka',sans-serif;color:var(--navy);font-size:17px;display:block;margin-bottom:6px;}
+.guide-card p{font-size:14px;color:var(--grey);line-height:1.55;}
+
+
+/* ---------- Quote form side panel ---------- */
+.qs-overlay{position:fixed;inset:0;background:rgba(10,20,40,0.55);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity 0.3s ease, visibility 0s linear 0.3s;z-index:100;}
+.qs-overlay.open{opacity:1;visibility:visible;transition:opacity 0.3s ease;}
+.qs-panel{background:#fff;border-radius:20px 0 0 20px;width:100%;max-width:400px;height:100%;overflow-y:auto;padding:30px 26px;position:fixed;top:0;right:0;box-shadow:-20px 0 60px rgba(0,0,0,0.3);transform:translateX(100%);transition:transform 0.35s cubic-bezier(.4,0,.2,1);}
+.qs-overlay.open .qs-panel{transform:translateX(0);}
+@media(max-width:480px){.qs-panel{max-width:100%;border-radius:0;}}
+.qs-close{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;border:none;background:var(--sky);color:var(--navy);font-size:18px;font-family:inherit;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.qs-panel h3{font-family:'Fredoka',sans-serif;font-weight:700;font-size:22px;color:var(--navy);margin-bottom:6px;padding-right:30px;}
+.qs-panel .sub{color:var(--grey);font-size:14px;margin-bottom:22px;line-height:1.5;}
+.qs-summary{background:var(--sky);border-radius:12px;padding:14px;margin-bottom:20px;font-size:13.5px;color:var(--navy);}
+.qs-summary b{font-family:'Fredoka',sans-serif;}
+.qs-field{margin-bottom:16px;}
+.qs-field label{display:block;font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:6px;}
+.qs-field input{width:100%;border:1px solid #DCEBFA;border-radius:10px;padding:11px 12px;font-family:inherit;font-size:14px;color:var(--ink);background:var(--sky);}
+@media(max-width:640px){.qs-field input{font-size:16px;}}
+.qs-submit{width:100%;justify-content:center;margin-top:4px;}
+.qs-note{font-size:12px;color:var(--grey-light);margin-top:10px;text-align:center;}
+
+/* ---------- Footer overrides ---------- */
+.foot-grid { width: 100%; }
+.foot-logo { margin: 0 auto 16px; }
+.foot-icon-link { display: inline-flex; align-items: center; gap: 8px; }
+.foot-icon-link svg { flex-shrink: 0; }
+
+/* ---------- Blue content wrapper (matches home page) ---------- */
+.ky-content { background: var(--blue-deep); display: flow-root; }
+.ky-content .guide h2 { color: var(--white); }
+.ky-content .guide p.lead { color: #C9D9EE; }
+.ky-content .guide-card { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.16); }
+.ky-content .guide-card b { color: var(--white); }
+.ky-content .guide-card p { color: #C9D9EE; }
+</style>
+</head>
+<body>
+
+<!-- HEADER:START (managed by build.js, edit partials/header.html) -->
+<header>
+  <div class="nav">
+    <div class="logo"><img src="../../assets/logo-badge.png" alt="Tubby Tanks"></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li class="nav-drop"><a href="products.html">Products</a>
+        <div class="nav-drop-menu">
+          <a href="products.html?cat=Water%20tanks">Water Tanks</a>
+          <a href="products.html?cat=Transport%20tanks">Transport Tanks</a>
+          <a href="products.html?cat=Septic%20tanks">Septic Tanks</a>
+          <a href="products.html?cat=Garden%20%26%20leisure">Garden &amp; Leisure</a>
+          <a href="products.html?cat=Farming">Farming</a>
+        </div>
+      </li>
+      <li><a href="know-your-size.html">Know Your Size</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button type="button" class="mob-toggle" id="mobToggle" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/></svg></button><div class="nav-right"><button type="button" class="ttc-icon" id="cartIconBtn" aria-label="View quote list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="ttc-label">Quote list</span><span class="ttc-badge" style="display:none">0</span></button><a class="btn btn-amber" href="https://wa.me/27826706724?text=Hi%2C%20I%27d%20like%20a%20quote">WhatsApp for a Quote</a></div>
+  </div>
+</header>
+<!-- HEADER:END -->
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Water storage, sized right</span>
+    <h1 class="disp">Know your size before you buy</h1>
+    <p>Answer two quick questions and we'll recommend the smallest tank that covers your household or harvesting need — no oversizing, no guesswork.</p>
+  </div>
+</section>
+
+<div class="ky-content">
+<div class="calc-shell">
+  <div class="tabs">
+    <button class="tab active" data-mode="household">Household backup</button>
+    <button class="tab" data-mode="harvest">Rainwater harvesting</button>
+  </div>
+  <div class="calc-body" id="household-fields">
+    <div class="calc-row">
+      <div class="field"><label for="people">People in household</label><input type="number" id="people" value="4" min="1"></div>
+      <div class="field"><label for="days">Backup days wanted</label><input type="number" id="days" value="5" min="1"></div>
+    </div>
+    <div class="field">
+      <label for="usage">Litres per person, per day</label>
+      <select id="usage">
+        <option value="80">Careful use — 80L</option>
+        <option value="130" selected>Average household — 130L</option>
+        <option value="180">Generous use — 180L</option>
+      </select>
+    </div>
+  </div>
+  <div class="calc-body" id="harvest-fields" style="display:none;">
+    <div class="calc-row">
+      <div class="field"><label for="roof">Roof area (m²)</label><input type="number" id="roof" value="120" min="1"></div>
+      <div class="field"><label for="rainfall">Avg monthly rainfall (mm)</label><input type="number" id="rainfall" value="65" min="1"></div>
+    </div>
+    <p class="hint">Estimate assumes an 80% collection efficiency, typical for a clean corrugated or tiled roof.</p>
+  </div>
+  <div class="calc-result">
+    <svg class="gauge" viewBox="0 0 46 64" id="gaugeSvg">
+      <rect x="1" y="1" width="44" height="62" rx="8" fill="none" stroke="var(--navy)" stroke-width="2"/>
+      <rect id="gaugeFill" x="3" y="40" width="40" height="21" rx="4" fill="var(--blue)"/>
+    </svg>
+    <div class="result-text"><b id="litresNeeded">2,600 L</b><span id="litresLabel">recommended minimum storage</span></div>
+  </div>
+  <div class="calc-match">Closest match: <strong id="matchName">Vertical 2500L</strong></div>
+  <button type="button" class="calc-cta" id="quoteLink" onclick="qsOpenForm()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.06L2 22l5.06-1.36C8.53 21.5 10.24 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.55 0-3.02-.42-4.28-1.16l-.31-.18-3.19.86.86-3.11-.2-.32A7.94 7.94 0 0 1 4 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8z" fill="currentColor"/></svg>
+    WhatsApp this size for a quote
+  </button>
+</div>
+
+<section class="guide">
+  <h2 class="disp">A few rules of thumb</h2>
+  <p class="lead">Rough guides if you'd rather not run the numbers.</p>
+  <div class="guide-grid">
+    <div class="guide-card"><b>Small household (1–3 people)</b><p>A 2,500L vertical tank usually covers 5 days of backup at average use.</p></div>
+    <div class="guide-card"><b>Family home (4–6 people)</b><p>Most families land on 2,500L–5,000L depending on backup days wanted.</p></div>
+    <div class="guide-card"><b>Rainwater harvesting</b><p>A typical George-area roof (100–150m²) can fill a 5,000L tank in a good rain month.</p></div>
+  </div>
+</section>
+</div>
+
+<!-- FOOTER:START (managed by build.js, edit partials/footer.html) -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div style="text-align:center;"><div class="foot-logo"><img src="../../assets/logo-badge.png" alt="Tubby Tanks"></div><p style="max-width:38ch;font-size:14px;font-weight:700;margin:0 auto;">Quality tanks with service<br>to back it up.</p></div>
+      <div class="foot-col"><h5>Shop</h5><ul><li><a href="products.html?cat=Water%20tanks">Water tanks</a></li><li><a href="products.html?cat=Transport%20tanks">Transport tanks</a></li><li><a href="products.html?cat=Septic%20tanks">Septic tanks</a></li><li><a href="products.html?cat=Garden%20%26%20leisure">Garden &amp; leisure</a></li><li><a href="products.html?cat=Farming">Farming</a></li></ul></div>
+      <div class="foot-col"><h5>Get in touch</h5><ul><li><a class="foot-icon-link" href="mailto:cor@tubbytanks.co.za"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 6h18v12H3V6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 6l9 7 9-7" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>cor@tubbytanks.co.za</a></li><li><a class="foot-icon-link" href="tel:+27826706724"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1L6.6 10.8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>+27 82 670 6724</a></li></ul></div>
+      <div class="foot-col"><h5>Policies</h5><ul><li><a href="return-policy.html">Returns</a></li><li><a href="shipping-policy.html">Shipping</a></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Tubby Tanks. All prices in ZAR, subject to stock availability.</span></div>
+  </div>
+</footer>
+<!-- FOOTER:END -->
+
+<div class="qs-overlay" id="qsOverlay">
+  <div class="qs-panel">
+    <button type="button" class="qs-close" onclick="qsCloseForm()" aria-label="Close">&times;</button>
+    <h3 class="disp">Get your quote</h3>
+    <p class="sub">Add your details and we'll open WhatsApp with your size pre-filled, ready to send.</p>
+    <div class="qs-summary"><b id="qsLitres">2,600 L</b> needed — closest match <b id="qsMatch">Vertical 2500L</b></div>
+    <form id="qsForm">
+      <div class="qs-field">
+        <label for="qsName">Name</label>
+        <input type="text" id="qsName" placeholder="Your name" required>
+      </div>
+      <div class="qs-field">
+        <label for="qsPhone">Phone (optional)</label>
+        <input type="tel" id="qsPhone" placeholder="082 000 0000">
+      </div>
+      <button type="submit" class="calc-cta qs-submit">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.06L2 22l5.06-1.36C8.53 21.5 10.24 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.55 0-3.02-.42-4.28-1.16l-.31-.18-3.19.86.86-3.11-.2-.32A7.94 7.94 0 0 1 4 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8z" fill="currentColor"/></svg>
+        Send via WhatsApp
+      </button>
+      <div class="qs-note">Opens WhatsApp with your quote request pre-filled, you just hit send.</div>
+    </form>
+  </div>
+</div>
+
+<script>
+const products = [
+  {name:'Vertical 2500L', litres:2500, price:2200},
+  {name:'Vertical 5000L', litres:5000, price:6600},
+  {name:'Vertical 10 000L', litres:10000, price:14350},
+];
+function closestMatch(litres){
+  const largest = products[products.length - 1];
+  if (litres > largest.litres){
+    const qty = Math.ceil(litres / largest.litres);
+    return { name: qty + 'x ' + largest.name, litres: largest.litres * qty, price: largest.price * qty, qty, unit: largest };
+  }
+  let best = products[0], bestDiff = Infinity;
+  products.forEach(p => { const diff = p.litres - litres; const score = diff >= 0 ? diff : (litres - p.litres) * 3; if (score < bestDiff){ bestDiff = score; best = p; } });
+  return best;
+}
+const tabs = document.querySelectorAll('.tab');
+let mode = 'household';
+tabs.forEach(t => t.addEventListener('click', () => {
+  tabs.forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  mode = t.dataset.mode;
+  document.getElementById('household-fields').style.display = mode === 'household' ? 'grid' : 'none';
+  document.getElementById('harvest-fields').style.display = mode === 'harvest' ? 'grid' : 'none';
+  runCalc();
+}));
+function runCalc(){
+  let litres = 0, label = 'recommended minimum storage';
+  if (mode === 'household'){
+    const people = parseFloat(document.getElementById('people').value) || 0;
+    const days = parseFloat(document.getElementById('days').value) || 0;
+    const usage = parseFloat(document.getElementById('usage').value) || 0;
+    litres = people * days * usage;
+  } else {
+    const roof = parseFloat(document.getElementById('roof').value) || 0;
+    const rainfall = parseFloat(document.getElementById('rainfall').value) || 0;
+    litres = roof * rainfall * 0.8;
+    label = 'harvestable per average month';
+  }
+  litres = Math.max(0, Math.round(litres));
+  document.getElementById('litresNeeded').textContent = litres.toLocaleString() + ' L';
+  document.getElementById('litresLabel').textContent = label;
+  const match = closestMatch(litres || 2500);
+  document.getElementById('matchName').textContent = match.name;
+  const fillPct = Math.min(95, Math.max(10, (litres / 5000) * 100));
+  document.getElementById('gaugeFill').setAttribute('y', 3 + (58 * (1 - fillPct/100)));
+  document.getElementById('gaugeFill').setAttribute('height', 58 * (fillPct/100));
+  qsState.litres = litres;
+  qsState.match = match;
+}
+['people','days','usage','roof','rainfall'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('input', runCalc);
+});
+const qsState = { litres: 2600, match: products[0] };
+runCalc();
+
+// ---------- Quote form side panel ----------
+const WHATSAPP_NUMBER = '27826706724';
+const qsOverlay = document.getElementById('qsOverlay');
+const qsForm = document.getElementById('qsForm');
+
+window.qsOpenForm = function() {
+  document.getElementById('qsLitres').textContent = qsState.litres.toLocaleString() + ' L';
+  document.getElementById('qsMatch').textContent = qsState.match.name;
+  qsOverlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('qsName').focus();
+};
+
+window.qsCloseForm = function() {
+  qsOverlay.classList.remove('open');
+  document.body.style.overflow = '';
+};
+
+qsOverlay.addEventListener('click', function(e) {
+  if (e.target === qsOverlay) qsCloseForm();
+});
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape' && qsOverlay.classList.contains('open')) qsCloseForm();
+});
+
+qsForm.addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name = document.getElementById('qsName').value.trim();
+  const phone = document.getElementById('qsPhone').value.trim();
+
+  const lines = [
+    "Hi, I'd like a quote:",
+    'Name: ' + name,
+    phone ? 'Phone: ' + phone : null,
+    'Based on the size calculator I need about ' + qsState.litres.toLocaleString() + 'L.',
+    'Closest match: ' + qsState.match.name + '.'
+  ].filter(Boolean).join('\n');
+
+  const url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines);
+  window.open(url, '_blank');
+  qsCloseForm();
+  qsForm.reset();
+});
+</script>
+<script>document.getElementById('mobToggle').addEventListener('click',function(){document.querySelector('.nav-links').classList.toggle('mob-open');});</script>
+<script src="./cart.js"></script>
+<script>document.getElementById('cartIconBtn').addEventListener('click', ()=>window.TTCart.open());</script>
+</body>
+</html>

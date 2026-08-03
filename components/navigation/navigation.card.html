@@ -1,0 +1,12 @@
+<!-- @dsCard group="Components" viewport="700x140" name="Navigation" subtitle="Pill tab group" -->
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin></script>
+<script src="../../_ds_bundle.js"></script>
+<div id="root" style="padding:20px;background:var(--surface)"></div>
+<script type="text/babel">
+const {Tabs}=window.TubbyTanksDesignSystem_4bde00;
+function Demo(){const [tab,setTab]=React.useState('Sectional');return <Tabs tabs={['Sectional','Loft','Underground']} active={tab} onChange={setTab} />;}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>

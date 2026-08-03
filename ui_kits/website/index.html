@@ -1,0 +1,66 @@
+<!-- @dsCard group="Website" viewport="1280x900" -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="https://unpkg.com/lucide-static@latest/font/lucide.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin></script>
+<script src="../../_ds_bundle.js"></script>
+</head>
+<body style="margin:0;background:var(--surface)">
+<div id="root"></div>
+<script type="text/babel" src="./Nav.jsx"></script>
+<script type="text/babel" src="./Hero.jsx"></script>
+<script type="text/babel" src="./TrustStrip.jsx"></script>
+<script type="text/babel" src="./WhyUsCard.jsx"></script>
+<script type="text/babel" src="./Footer.jsx"></script>
+<script type="text/babel">
+const {Card,Switch,Badge,Button,Tabs}=window.TubbyTanksDesignSystem_4bde00;
+const products=[
+{name:'1000L Vertical',desc:'Compact household storage.',price:'$210'},
+{name:'2500L Loft',desc:'Rooftop-rated, lightweight.',price:'$430'},
+{name:'5000L Sectional',desc:'Modular for commercial sites.',price:'$980'},
+];
+function App(){
+const [sales,setSales]=React.useState(true);
+const [cat,setCat]=React.useState('Sectional');
+return (<>
+<Nav/>
+<Hero mode={sales?'sales':'rental'}/>
+<TrustStrip/>
+<section style={{maxWidth:'var(--container-max)',margin:'96px auto',padding:'0 40px'}}>
+<div style={{display:'flex',justifyContent:'space-between',alignItems:'center',flexWrap:'wrap',gap:20,marginBottom:32}}>
+<div>
+<span style={{fontFamily:'var(--font-body)',fontWeight:700,fontSize:12,letterSpacing:'0.15em',textTransform:'uppercase',color:'var(--tubby-blue)'}}>Catalog</span>
+<h2 style={{fontFamily:'var(--font-display)',fontSize:'var(--text-section-h2-size)',color:'var(--ink)',margin:'6px 0 0'}}>Sales or Rental — your call</h2>
+</div>
+<Switch checked={sales} onChange={()=>setSales(!sales)} onLabel="Sales" offLabel="Rental" />
+</div>
+<Tabs tabs={['Sectional','Loft','Underground']} active={cat} onChange={setCat} />
+<div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(260px,1fr))',gap:24,marginTop:24}}>
+{products.map(p=>(
+<Card key={p.name} title={p.name}>
+<p style={{margin:'0 0 12px'}}>{p.desc}</p>
+<div style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}>
+<strong style={{color:'var(--ink)',fontSize:18}}>{sales?p.price:p.price+'/mo'}</strong>
+<Badge tone="sun">In Stock</Badge>
+</div>
+</Card>
+))}
+</div>
+</section>
+<section style={{maxWidth:'var(--container-max)',margin:'96px auto',padding:'0 40px',display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(200px,1fr))',gap:8}}>
+<WhyUsCard icon="shield-check" title="Built to Last" text="Industrial-grade materials, 10-year warranty standard." />
+<WhyUsCard icon="truck" title="Fast Delivery" text="Same-week delivery across the region." />
+<WhyUsCard icon="headset" title="Real Support" text="Talk to a human, not a bot, 24/7." />
+</section>
+<Footer/>
+</>);
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

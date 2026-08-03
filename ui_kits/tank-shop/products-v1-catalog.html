@@ -1,0 +1,124 @@
+<!-- @dsCard group="Tank Shop" viewport="1180x900" name="Products" subtitle="Catalog page with real Tank Zone products" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop — Tubby Tanks</title>
+<link rel="stylesheet" href="../../styles.css">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--mono:'IBM Plex Mono',monospace;--line:var(--card-border);--line-dark:rgba(246,248,247,0.14);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font-body);color:var(--ink);background:var(--surface);line-height:1.5;-webkit-font-smoothing:antialiased;}
+img{max-width:100%;display:block;}
+a{color:var(--tubby-blue);}a:hover{color:var(--blue-deep);}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;line-height:1.05;}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--sun-deep);display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--sun-deep);display:block;}
+:focus-visible{outline:3px solid var(--sun-yellow);outline-offset:2px;}
+header{position:sticky;top:0;z-index:50;background:#fff;color:var(--ink);border-bottom:1px solid var(--line);}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:6px 24px;max-width:1180px;margin:0 auto;min-height:96px;}
+.logo{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.logo img{height:78px;width:auto;}
+.nav-links{display:flex;gap:20px;list-style:none;font-size:14px;font-weight:600;margin-right:20px;}
+.nav-links a{text-decoration:none;color:inherit;opacity:0.85;}
+.nav-links a:hover{opacity:1;color:var(--tubby-blue);}
+.nav-right{display:flex;align-items:center;gap:16px;}
+.btn{font-family:var(--font-body);font-weight:700;font-size:14px;padding:12px 22px;border-radius:var(--radius-full);border:1px solid transparent;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:transform .12s ease, background .15s ease;}
+.btn:active{transform:scale(0.97);}
+.btn-amber{background:var(--sun-yellow);color:var(--ink);box-shadow:var(--shadow-sun-glow);}
+.btn-amber:hover{background:var(--sun-deep);}
+.btn-dark{background:var(--tubby-blue);color:#fff;}.btn-dark:hover{background:var(--blue-deep);color:#fff;}
+@media(max-width:1080px){.nav-links{display:none;}}
+.page-head{background:linear-gradient(180deg,var(--ink) 0%, var(--blue-deep) 100%);color:var(--surface);padding:56px 0 48px;}
+.page-head h1{font-size:clamp(34px,5vw,48px);color:var(--surface);letter-spacing:-0.02em;}
+.page-head p{color:rgba(246,248,247,0.8);margin-top:12px;max-width:56ch;}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:22px 0;}
+.chips{display:flex;gap:8px;flex-wrap:wrap;}
+.chip{font-family:var(--mono);font-size:13px;padding:8px 16px;border-radius:var(--radius-full);border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;}
+.chip.active{background:var(--tubby-blue);border-color:var(--tubby-blue);color:#fff;}
+.count-note{font-family:var(--mono);font-size:13px;color:var(--on-surface-variant);}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:20px;padding-bottom:72px;}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-card);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s ease, transform .15s ease;text-decoration:none;color:inherit;}
+.card:hover{box-shadow:var(--shadow-float);transform:translateY(-2px);color:inherit;}
+.card-img{background:var(--surface-container-low);aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding:18px;}
+.card-img img{max-height:100%;object-fit:contain;mix-blend-mode:multiply;}
+.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1;}
+.card-cat{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--sun-deep);}
+.card h3{font-size:17px;line-height:1.2;}
+.card p{font-size:13px;color:var(--on-surface-variant);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;}
+.price{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--tubby-blue);}
+.was{font-family:var(--mono);font-size:13px;color:var(--on-surface-variant);text-decoration:line-through;margin-right:8px;}
+.sale-tag{position:absolute;top:12px;left:12px;background:var(--sun-yellow);color:var(--ink);font-family:var(--mono);font-size:11px;font-weight:600;padding:4px 10px;border-radius:var(--radius-full);}
+.card-img{position:relative;}
+.view{font-size:13px;font-weight:700;color:var(--tubby-blue);}
+footer{background:var(--ink);color:rgba(246,248,247,0.75);padding:40px 0 24px;}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;}
+footer a{color:var(--sun-yellow);}.foot-links{display:flex;gap:16px;flex-wrap:wrap;}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="logo"><img src="../../assets/logo-horizontal.png" alt="Tubby Tanks"></div>
+    <ul class="nav-links">
+      <li><a href="index.html#calculator">Size calculator</a></li>
+      <li><a href="products.html">Shop</a></li>
+      <li><a href="index.html#compare">Compare</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+      <li><a href="index.html#quote">Contact</a></li>
+    </ul>
+    <div class="nav-right"><a class="btn btn-amber" href="index.html#calculator">Get instant quote</a></div>
+  </div>
+</header>
+<section class="page-head">
+  <div class="wrap">
+    <div class="eyebrow">All products</div>
+    <h1>Tanks, pots and everything poly.</h1>
+    <p>Water, transport and septic tanks plus garden and leisure gear — all rotomoulded in South Africa from virgin food-grade LLDPE.</p>
+  </div>
+</section>
+<div class="wrap">
+  <div class="toolbar">
+    <div class="chips" id="chips"></div>
+    <span class="count-note" id="countNote"></span>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Tubby Tanks. Contact us for current pricing and stock availability.</span>
+    <span><a href="index.html">Back to home</a></span>
+  </div>
+</footer>
+<script src="./products-data.js"></script>
+<script>
+const cats = ['All', ...new Set(window.TANK_PRODUCTS.map(p=>p.cat))];
+const chipsEl = document.getElementById('chips'), gridEl = document.getElementById('grid'), noteEl = document.getElementById('countNote');
+let active = 'All';
+function renderChips(){
+  chipsEl.innerHTML = cats.map(c=>`<button class="chip ${c===active?'active':''}" data-cat="${c}">${c}</button>`).join('');
+}
+function render(){
+  renderChips();
+  const list = window.TANK_PRODUCTS.filter(p=>active==='All'||p.cat===active);
+  noteEl.textContent = list.length + ' products';
+  gridEl.innerHTML = list.map(p=>`
+    <a class="card" href="product.html?slug=${p.slug}">
+      <div class="card-img"><img src="${p.img}" alt="${p.title}"></div>
+      <div class="card-body">
+        <span class="card-cat">${p.cat}</span>
+        <h3>${p.title}</h3>
+        <p>${p.short}</p>
+        <div class="card-foot"><span class="price">Price on request</span><span class="view">View →</span></div>
+      </div>
+    </a>`).join('');
+}
+chipsEl.addEventListener('click', e=>{ if(e.target.dataset.cat){ active=e.target.dataset.cat; render(); } });
+render();
+</script>
+</body>
+</html>

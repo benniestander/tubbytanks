@@ -1,0 +1,234 @@
+<!-- @dsCard group="Tank Shop" viewport="1180x900" name="Products landing" subtitle="Narrative landing page: ranges as story sections, quote-form conversion" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Range — Tubby Tanks</title>
+<link rel="stylesheet" href="../../styles.css">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--mono:'IBM Plex Mono',monospace;--line:var(--card-border);--line-dark:rgba(246,248,247,0.14);}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-body);color:var(--ink);background:var(--surface);line-height:1.5;-webkit-font-smoothing:antialiased;}
+img{max-width:100%;display:block;}
+a{color:var(--tubby-blue);}a:hover{color:var(--blue-deep);}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;line-height:1.08;}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--sun-deep);display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--sun-deep);display:block;}
+:focus-visible{outline:3px solid var(--sun-yellow);outline-offset:2px;}
+header{position:sticky;top:0;z-index:50;background:#fff;color:var(--ink);border-bottom:1px solid var(--line);}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:6px 24px;max-width:1180px;margin:0 auto;min-height:96px;}
+.logo{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.logo img{height:78px;width:auto;}
+.nav-links{display:flex;gap:20px;list-style:none;font-size:14px;font-weight:600;margin-right:20px;}
+.nav-links a{text-decoration:none;color:inherit;opacity:0.85;}
+.nav-links a:hover{opacity:1;color:var(--tubby-blue);}
+.btn{font-family:var(--font-body);font-weight:700;font-size:14px;padding:12px 22px;border-radius:var(--radius-full);border:1px solid transparent;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:transform .12s ease, background .15s ease;}
+.btn:active{transform:scale(0.97);}
+.btn-amber{background:var(--sun-yellow);color:var(--ink);box-shadow:var(--shadow-sun-glow);}
+.btn-amber:hover{background:var(--sun-deep);color:var(--ink);}
+.btn-dark{background:var(--tubby-blue);color:#fff;}.btn-dark:hover{background:var(--blue-deep);color:#fff;}
+.btn-ghost{border:2px solid var(--line);color:var(--ink);}
+.btn-ghost:hover{border-color:var(--tubby-blue);color:var(--tubby-blue);}
+@media(max-width:1080px){.nav-links{display:none;}}
+.hero{background:linear-gradient(180deg,var(--ink) 0%, var(--blue-deep) 100%);color:var(--surface);padding:80px 0 72px;text-align:center;}
+.hero h1{font-size:clamp(38px,6vw,58px);color:var(--surface);letter-spacing:-0.02em;max-width:18ch;margin:0 auto;}
+.hero h1 em{font-style:normal;color:var(--sun-yellow);}
+.hero p{color:rgba(246,248,247,0.8);font-size:18px;max-width:56ch;margin:18px auto 30px;line-height:1.6;}
+.hero .eyebrow{justify-content:center;}
+.hero .eyebrow::before{display:none;}
+.band{padding:76px 0;}
+.band.alt{background:var(--surface-container-low);}
+.band-grid{display:grid;grid-template-columns:1fr;gap:40px;align-items:center;}
+@media(min-width:900px){.band-grid{grid-template-columns:1fr 1fr;gap:64px;}.band.flip .band-grid > .band-imgs{order:2;}}
+.band h2{font-size:clamp(28px,4vw,38px);letter-spacing:-0.01em;margin-bottom:14px;}
+.band p{color:var(--on-surface-variant);font-size:16px;line-height:1.65;max-width:52ch;}
+.band-points{list-style:none;margin:18px 0 26px;display:flex;flex-direction:column;gap:9px;}
+.band-points li{font-size:15px;padding-left:24px;position:relative;}
+.band-points li::before{content:"✓";position:absolute;left:0;color:var(--tubby-blue);font-weight:700;}
+.band-imgs{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.band-imgs .tile{background:#fff;border:1px solid var(--line);border-radius:var(--radius-card);aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding:20px;}
+.band.alt .band-imgs .tile{background:var(--surface);}
+.band-imgs .tile img{max-height:100%;object-fit:contain;mix-blend-mode:multiply;}
+.band-imgs .tile.wide{grid-column:1/-1;aspect-ratio:2.1;}
+.proof{background:var(--ink);color:var(--surface);padding:64px 0;}
+.proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+@media(min-width:900px){.proof-grid{grid-template-columns:repeat(4,1fr);}}
+.proof-grid b{display:block;font-family:var(--mono);font-size:17px;color:var(--sun-yellow);margin-bottom:6px;}
+.proof-grid span{font-size:13px;color:rgba(246,248,247,0.75);line-height:1.5;}
+.quote-sec{padding:80px 0;}
+.quote-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-card);box-shadow:var(--shadow-float);padding:36px;max-width:680px;margin:0 auto;}
+.quote-card h2{font-size:28px;margin-bottom:6px;}
+.quote-card > p{color:var(--on-surface-variant);font-size:15px;margin-bottom:24px;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.field{display:flex;flex-direction:column;gap:6px;}
+.field.full{grid-column:1/-1;}
+.field label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--on-surface-variant);}
+.range-chips{display:flex;gap:8px;flex-wrap:wrap;}
+.range-chips label{display:inline-flex;align-items:center;gap:0;cursor:pointer;}
+.range-chips input{position:absolute;opacity:0;}
+.range-chips span{font-family:var(--mono);font-size:13px;padding:8px 16px;border-radius:var(--radius-full);border:1px solid var(--line);background:var(--surface-container-low);color:var(--ink);transition:background .15s,border-color .15s;}
+.range-chips input:checked + span{background:var(--tubby-blue);border-color:var(--tubby-blue);color:#fff;}
+.range-chips input:focus-visible + span{outline:3px solid var(--sun-yellow);outline-offset:2px;}
+.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:var(--radius-input);font-family:var(--mono);font-size:14px;background:var(--surface-container-low);color:var(--ink);}
+.field textarea{font-family:var(--font-body);min-height:90px;resize:vertical;}
+.quote-card .btn{width:100%;justify-content:center;margin-top:18px;}
+.sticky-cta{position:fixed;bottom:24px;right:24px;z-index:60;box-shadow:var(--shadow-float);}
+footer{background:var(--ink);color:rgba(246,248,247,0.75);padding:40px 0 24px;}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;}
+footer a{color:var(--sun-yellow);}.foot-links{display:flex;gap:16px;flex-wrap:wrap;}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="logo"><img src="../../assets/logo-horizontal.png" alt="Tubby Tanks"></div>
+    <ul class="nav-links">
+      <li><a href="#water">Water tanks</a></li>
+      <li><a href="#transport">Transport</a></li>
+      <li><a href="#septic">Septic</a></li>
+      <li><a href="#leisure">Leisure</a></li>
+      <li><a href="products.html">Full catalog</a></li>
+    </ul>
+    <div class="nav-right"><a class="btn btn-amber" href="#quote">Request a quote</a></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">The Tubby Tanks range</div>
+    <h1>Water security for your <em>home, farm or site</em>.</h1>
+    <p>Rotomoulded in South Africa from virgin food-grade LLDPE. Water storage, liquid transport, septic systems and outdoor living — one supplier, one warranty, delivered nationwide.</p>
+    <a href="#quote" class="btn btn-amber">Request a quote</a>
+  </div>
+</section>
+
+<section class="band" id="water">
+  <div class="wrap band-grid">
+    <div>
+      <div class="eyebrow">Water storage</div>
+      <h2>Never watch the municipal supply with worry again.</h2>
+      <p>From a 1000L space-saver against the wall to a 10 000L reserve for the whole farm, our vertical tanks keep clean water ready for outages, boreholes and rainwater harvesting.</p>
+      <ul class="band-points">
+        <li>1000L to 10 000L, five colour options</li>
+        <li>Black inner layer blocks sunlight and algae</li>
+        <li>SANS-compliant, food-grade poly with a 10-year warranty</li>
+      </ul>
+      <a href="#quote" class="btn btn-dark">Get sized &amp; quoted</a>
+    </div>
+    <div class="band-imgs">
+      <div class="tile"><img src="../../uploads/tank-zone-products/images/5000l-vertical-water-tank.png" alt="5000L Vertical Water Tank"></div>
+      <div class="tile"><img src="../../uploads/tank-zone-products/images/1000l-space-saver-water-tank.png" alt="1000L Space-Saver Water Tank"></div>
+      <div class="tile"><img src="../../uploads/tank-zone-products/images/10000l-vertical-water-tank.png" alt="10 000L Vertical Water Tank"></div>
+      <div class="tile"><img src="../../uploads/tank-zone-products/images/2500l-vertical-water-tank.png" alt="2500L Vertical Water Tank"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt flip" id="transport">
+  <div class="wrap band-grid">
+    <div>
+      <div class="eyebrow">Transport tanks</div>
+      <h2>Take the water to where the work is.</h2>
+      <p>SG-rated transport tanks from 500L to 2500L that strap onto bakkies, trailers and flatbeds. Built for water and compatible chemicals, with baffle kits on special order.</p>
+      <ul class="band-points">
+        <li>Compact, stable footprints for bakkies and trailers</li>
+        <li>Built to your required SG rating (1.0–1.9)</li>
+        <li>Impact-resistant, corrosion-free construction</li>
+      </ul>
+      <a href="#quote" class="btn btn-dark">Spec my transport tank</a>
+    </div>
+    <div class="band-imgs">
+      <div class="tile"><img src="../../uploads/tank-zone-products/images/1000l-transportation-tank.png" alt="1000L Transportation Tank"></div>
+      <div class="tile"><img src="../../uploads/tank-zone-products/images/500l-transportation-tank.png" alt="500L Transportation Tank"></div>
+      <div class="tile wide"><img src="../../uploads/tank-zone-products/images/2500l-transportation-tank.png" alt="2500L Transportation Tank"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="septic">
+  <div class="wrap band-grid">
+    <div>
+      <div class="eyebrow">Septic systems</div>
+      <h2>Off-grid sanitation that just works, underground.</h2>
+      <p>1500L and 2500L septic tanks engineered for direct burial — domed for strength, seamless so nothing leaks, and sized for smallholdings, cottages and full households.</p>
+      <ul class="band-points">
+        <li>Seamless rotomoulded shells — no joints, no leaks</li>
+        <li>Domed profile handles ground load once buried</li>
+        <li>Sized for 1–2 bedroom cottages up to full homes</li>
+      </ul>
+      <a href="#quote" class="btn btn-dark">Plan my septic install</a>
+    </div>
+    <div class="band-imgs">
+      <div class="tile"><img src="../../uploads/tank-zone-products/images/1500l-septic-tank.png" alt="1500L Septic Tank"></div>
+      <div class="tile"><img src="../../uploads/tank-zone-products/images/2500l-septic-tank.png" alt="2500L Septic Tank"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt flip" id="leisure">
+  <div class="wrap band-grid">
+    <div>
+      <div class="eyebrow">Garden &amp; leisure</div>
+      <h2>The same tough poly, for the fun side of the yard.</h2>
+      <p>Fishing kayaks, splash pools, sunbed loungers, planters and wheelbarrow liners — everything rotomoulded from the same UV-stable polymer as our tanks, so it lives outside happily.</p>
+      <ul class="band-points">
+        <li>Blaze single and double fishing kayaks, up to 260kg capacity</li>
+        <li>Splash pools and loungers that never rust or rot</li>
+        <li>Planters in hex, square and rectangular profiles</li>
+      </ul>
+      <a href="#quote" class="btn btn-dark">Ask about leisure gear</a>
+    </div>
+    <div class="band-imgs">
+      <div class="tile"><img src="../../uploads/blaze-single-seater-fishing-kayak.png" alt="Blaze Single Seater Fishing Kayak"></div>
+      <div class="tile"><img src="../../uploads/tank-zone-products/images/tiny-pool-splash-pool.png" alt="Tiny Pool"></div>
+      <div class="tile wide"><img src="../../uploads/blaze-double-seater-fishing-kayak.png" alt="Blaze Double Seater Fishing Kayak"></div>
+    </div>
+  </div>
+</section>
+
+<section class="proof">
+  <div class="wrap proof-grid">
+    <div><b>SANS-compliant poly</b><span>Food-grade, UV-stabilised material on every water tank we stock</span></div>
+    <div><b>Nationwide delivery</b><span>Gauteng next-day where stock allows, 2–5 days elsewhere</span></div>
+    <div><b>10-year warranty</b><span>Manufacturer warranty registered at your address on delivery</span></div>
+    <div><b>Real stock</b><span>Listed products are physically in stock or on short lead time</span></div>
+  </div>
+</section>
+
+<section class="quote-sec" id="quote">
+  <div class="wrap">
+    <div class="quote-card">
+      <h2>Request your quote</h2>
+      <p>Tell us what you need and where you are — we'll reply with current pricing, stock and a delivery estimate.</p>
+      <div class="form-grid">
+        <div class="field"><label>Name</label><input type="text" placeholder="Your name"></div>
+        <div class="field"><label>Phone or email</label><input type="text" placeholder="How do we reach you?"></div>
+        <div class="field full"><label>Product ranges — pick as many as you need</label>
+          <div class="range-chips">
+            <label><input type="checkbox" checked><span>Water tanks</span></label>
+            <label><input type="checkbox"><span>Transport tanks</span></label>
+            <label><input type="checkbox"><span>Septic tanks</span></label>
+            <label><input type="checkbox"><span>Kayaks</span></label>
+            <label><input type="checkbox"><span>Garden &amp; leisure</span></label>
+          </div>
+        </div>
+        <div class="field full"><label>Province</label><select><option>Gauteng</option><option>Western Cape</option><option>KwaZulu-Natal</option><option>Eastern Cape</option><option>Free State</option><option>Limpopo</option><option>Mpumalanga</option><option>North West</option><option>Northern Cape</option></select></div>
+        <div class="field full"><label>What do you need?</label><textarea placeholder="e.g. 5000L tank for borehole backup plus two wheelbarrow liners, delivered near Cullinan — list every item and quantity"></textarea></div>
+      </div>
+      <button class="btn btn-amber">Send quote request</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Tubby Tanks. Contact us for current pricing and stock availability.</span>
+    <span><a href="products.html">Browse the full catalog</a></span><span class="foot-links"><a href="return-policy.html">Returns</a> <a href="shipping-policy.html">Shipping</a> <a href="terms.html">Terms</a> <a href="privacy.html">Privacy</a></span></div></footer>
+
+<a href="#quote" class="btn btn-amber sticky-cta">Request a quote</a>
+</body>
+</html>

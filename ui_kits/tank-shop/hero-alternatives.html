@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta name="design_doc_mode" content="canvas">
+<title>Hero alternatives</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../image-slot.js"></script>
+<style>
+:root{--mono:'IBM Plex Mono',monospace;--line:var(--card-border,#e2e2e2);--line-dark:rgba(255,255,255,0.15);}
+body{margin:0;font-family:var(--font-body,sans-serif);}
+.badge{position:absolute;top:-14px;left:24px;background:var(--ink);color:#fff;font:600 12px var(--mono,monospace);padding:4px 10px;border-radius:20px;z-index:5;}
+.opt{position:relative;width:1200px;border:1px solid var(--line, #ddd);border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,0.08);}
+.opt-label{position:absolute;top:16px;left:24px;font:600 13px var(--mono,monospace);background:var(--sun-yellow);color:var(--ink);padding:4px 10px;border-radius:6px;z-index:5;}
+h2.opt-title{position:absolute;bottom:-34px;left:0;font:600 15px sans-serif;color:var(--ink);margin:0;}
+</style>
+</head>
+<body>
+
+<section id="1a" style="position:absolute;left:40px;top:60px;">
+<div class="badge">1a</div>
+<div class="opt">
+<div class="opt-label">Image-forward split</div>
+<div style="background:linear-gradient(180deg,var(--ink) 0%, var(--blue-deep) 100%);color:var(--surface);padding:80px 60px 60px;display:grid;grid-template-columns:1.1fr 0.9fr;gap:56px;align-items:center;">
+  <div>
+    <div style="font:600 13px var(--mono,monospace);text-transform:uppercase;letter-spacing:.06em;color:var(--sun-yellow);margin-bottom:14px;">Water storage, sized right</div>
+    <h1 style="font-size:52px;letter-spacing:-0.02em;margin:0 0 18px;color:var(--surface);">Know your size.<br>See your <em style="font-style:normal;color:var(--sun-yellow);">price</em>.<br>Get it delivered.</h1>
+    <p style="font-size:18px;color:rgba(246,248,247,0.8);max-width:46ch;line-height:1.6;margin:0 0 28px;">Tubby Tanks stocks poly, transport, and mobile water tanks for homes, farms and sites across South Africa. Real prices, no "contact us" walls.</p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px;">
+      <a href="#" class="btn btn-amber">Shop tanks</a>
+      <a href="#" class="btn btn-outline">Calculate my size ↓</a>
+    </div>
+    <div style="display:flex;gap:32px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.15);flex-wrap:wrap;">
+      <div><b style="display:block;font-family:var(--mono,monospace);font-size:20px;color:var(--sun-yellow);">500L–10,000L</b><span style="font-size:12px;color:rgba(246,248,247,0.65);text-transform:uppercase;letter-spacing:.06em;">Sizes in stock</span></div>
+      <div><b style="display:block;font-family:var(--mono,monospace);font-size:20px;color:var(--sun-yellow);">9</b><span style="font-size:12px;color:rgba(246,248,247,0.65);text-transform:uppercase;letter-spacing:.06em;">Provinces delivered</span></div>
+    </div>
+  </div>
+  <image-slot id="hero-tank-1a" shape="rounded" radius="16" placeholder="Drop tank product photo" style="width:100%;height:420px"></image-slot>
+</div>
+</div>
+<h2 class="opt-title">Large tank photo replaces the calculator card; calculator moves lower on page.</h2>
+</section>
+
+<section id="1b" style="position:absolute;left:1320px;top:60px;">
+<div class="badge">1b</div>
+<div class="opt">
+<div class="opt-label">Centered / stacked</div>
+<div style="background:linear-gradient(180deg,var(--ink) 0%, var(--blue-deep) 100%);color:var(--surface);padding:72px 60px 0;text-align:center;">
+  <div style="font:600 13px var(--mono,monospace);text-transform:uppercase;letter-spacing:.06em;color:var(--sun-yellow);margin-bottom:14px;">Water storage, sized right</div>
+  <h1 style="font-size:50px;letter-spacing:-0.02em;margin:0 auto 18px;max-width:16ch;color:var(--surface);">Know your size. See your <em style="font-style:normal;color:var(--sun-yellow);">price</em>. Get it delivered.</h1>
+  <p style="font-size:18px;color:rgba(246,248,247,0.8);max-width:52ch;line-height:1.6;margin:0 auto 30px;">Tubby Tanks stocks poly, transport, and mobile water tanks for homes, farms and sites across South Africa. Real prices, no "contact us" walls.</p>
+  <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:44px;">
+    <a href="#" class="btn btn-amber">Shop tanks</a>
+    <a href="#" class="btn btn-outline">Calculate my size ↓</a>
+  </div>
+  <div style="max-width:640px;margin:0 auto;transform:translateY(40px);">
+    <div class="calc-card" style="text-align:left;">
+      <div class="calc-head"><h3>Tank size calculator</h3></div>
+      <div class="tabs"><button class="tab active">Household backup</button><button class="tab">Rainwater harvesting</button></div>
+      <div class="calc-body">
+        <div class="calc-row">
+          <div class="field"><label>People in household</label><input type="number" value="4"></div>
+          <div class="field"><label>Backup days wanted</label><input type="number" value="5"></div>
+        </div>
+      </div>
+      <div class="calc-result">
+        <svg class="gauge" viewBox="0 0 46 64"><rect x="1" y="1" width="44" height="62" rx="8" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="3" y="40" width="40" height="21" rx="4" fill="var(--tubby-blue)"/></svg>
+        <div class="calc-result-text"><b>2,600 L</b><span>recommended minimum storage</span></div>
+      </div>
+      <a href="#" class="btn btn-dark calc-cta">See this tank and similar sizes</a>
+    </div>
+  </div>
+</div>
+</div>
+<h2 class="opt-title">Copy centered, full width; calculator sits below as a wide card, overlapping the fold.</h2>
+</section>
+
+<section id="1c" style="position:absolute;left:40px;top:780px;">
+<div class="badge">1c</div>
+<div class="opt">
+<div class="opt-label">Compact split + ticker band</div>
+<div style="background:linear-gradient(180deg,var(--ink) 0%, var(--blue-deep) 100%);color:var(--surface);padding:64px 60px 0;display:grid;grid-template-columns:1.2fr 0.8fr;gap:48px;align-items:start;">
+  <div>
+    <div style="font:600 13px var(--mono,monospace);text-transform:uppercase;letter-spacing:.06em;color:var(--sun-yellow);margin-bottom:14px;">Water storage, sized right</div>
+    <h1 style="font-size:44px;letter-spacing:-0.02em;margin:0 0 16px;color:var(--surface);">Know your size.<br>See your <em style="font-style:normal;color:var(--sun-yellow);">price</em>.</h1>
+    <p style="font-size:17px;color:rgba(246,248,247,0.8);max-width:44ch;line-height:1.6;margin:0 0 26px;">Poly, transport and mobile water tanks with real prices on every listing.</p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;">
+      <a href="#" class="btn btn-amber">Shop tanks</a>
+      <a href="#" class="btn btn-outline">Calculate my size ↓</a>
+    </div>
+  </div>
+  <div class="calc-card" style="transform:scale(0.92);transform-origin:top right;">
+    <div class="calc-head"><h3>Tank size calculator</h3></div>
+    <div class="tabs"><button class="tab active">Household</button><button class="tab">Harvesting</button></div>
+    <div class="calc-result">
+      <svg class="gauge" viewBox="0 0 46 64"><rect x="1" y="1" width="44" height="62" rx="8" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="3" y="40" width="40" height="21" rx="4" fill="var(--tubby-blue)"/></svg>
+      <div class="calc-result-text"><b>2,600 L</b><span>recommended minimum storage</span></div>
+    </div>
+    <a href="#" class="btn btn-dark calc-cta">See this tank</a>
+  </div>
+</div>
+<div style="background:var(--sun-yellow);color:var(--ink);display:flex;gap:0;margin-top:36px;">
+  <div style="flex:1;text-align:center;padding:18px;border-right:1px solid rgba(0,0,0,0.1);"><b style="display:block;font-family:var(--mono,monospace);font-size:20px;">500L–10,000L</b><span style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;">Sizes in stock</span></div>
+  <div style="flex:1;text-align:center;padding:18px;border-right:1px solid rgba(0,0,0,0.1);"><b style="display:block;font-family:var(--mono,monospace);font-size:20px;">9</b><span style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;">Provinces delivered</span></div>
+  <div style="flex:1;text-align:center;padding:18px;"><b style="display:block;font-family:var(--mono,monospace);font-size:20px;">10 yr</b><span style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;">Warranty</span></div>
+</div>
+</div>
+<h2 class="opt-title">Smaller headline + compact calculator side-by-side; stats become a full-width ticker band below instead of inline.</h2>
+</section>
+
+</body></html>

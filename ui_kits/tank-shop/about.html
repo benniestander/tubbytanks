@@ -1,0 +1,184 @@
+<!-- @dsCard group="Tank Shop" viewport="1180x900" name="About" subtitle="Company story, mission, values" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About - Tubby Tanks</title>
+<meta name="description" content="Meet Tubby Tanks, a Garden Route water tank supplier founded by Cor Venter. Certified tanks, honest service and delivery across Hessequa and Overberg.">
+<link rel="canonical" href="https://tubbytanks.co.za/ui_kits/tank-shop/about.html">
+<link rel="icon" type="image/png" href="../../assets/logo-badge.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About - Tubby Tanks">
+<meta property="og:description" content="Meet Tubby Tanks, a Garden Route water tank supplier founded by Cor Venter. Certified tanks, honest service and delivery across Hessequa and Overberg.">
+<meta property="og:image" content="https://tubbytanks.co.za/assets/logo-badge.png">
+<meta property="og:url" content="https://tubbytanks.co.za/ui_kits/tank-shop/about.html">
+<link rel="stylesheet" href="../../styles.css">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../partials/site-header-footer.css">
+<style>
+:root{--mono:var(--font-body);--line:var(--card-border);--line-dark:rgba(246,248,247,0.14);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font-body);color:var(--ink);background:var(--surface);line-height:1.5;-webkit-font-smoothing:antialiased;}
+img{max-width:100%;display:block;}
+a{color:var(--tubby-blue);}
+a:hover{color:var(--blue-deep);}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;line-height:1.05;}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--sun-deep);display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--sun-deep);display:block;}
+:focus-visible{outline:3px solid var(--sun-yellow);outline-offset:2px;}
+@media (prefers-reduced-motion: reduce){*{animation-duration:0.001ms !important;transition-duration:0.001ms !important;}}
+
+
+section{padding:72px 0;}
+.section-head{max-width:640px;margin-bottom:40px;}
+.section-head h2{font-size:clamp(28px,4vw,40px);}
+.section-head p{color:var(--on-surface-variant);margin-top:12px;font-size:16px;line-height:var(--lh-relaxed);}
+
+.hero-about{background:linear-gradient(180deg,var(--ink) 0%, var(--blue-deep) 100%);color:var(--surface);padding:96px 0 72px;}
+@media(max-width:640px){.hero-about{padding-top:64px;}}
+@media(max-width:480px){.hero-about{padding-top:54px;}}
+.hero-about h1{font-size:clamp(36px,5.5vw,54px);color:var(--surface);letter-spacing:-0.02em;}
+.hero-about h1 em{font-style:normal;color:var(--sun-yellow);}
+.hero-about p{font-size:18px;color:rgba(246,248,247,0.8);max-width:56ch;margin-top:18px;line-height:var(--lh-loose);}
+
+.story{background:var(--surface);}
+.story-grid{display:grid;grid-template-columns:1fr;gap:40px;}
+@media(min-width:900px){.story-grid{grid-template-columns:1fr 1fr;}}
+.story-grid p{font-size:16px;color:var(--on-surface-variant);line-height:var(--lh-relaxed);margin-bottom:16px;}
+.story-grid p:last-child{margin-bottom:0;}
+
+.values{background:var(--surface-container-low);}
+.value-grid{display:grid;grid-template-columns:1fr;gap:24px;}
+@media(min-width:700px){.value-grid{grid-template-columns:repeat(3,1fr);}}
+.value-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-card);padding:26px;}
+.value-card .num{font-family:var(--mono);font-size:12px;color:var(--tubby-blue);}
+.value-card h4{font-size:18px;margin:8px 0 8px;}
+.value-card p{font-size:14px;color:var(--on-surface-variant);line-height:var(--lh-relaxed);}
+
+.mfg{background:var(--surface);}
+.mfg-grid{display:grid;grid-template-columns:1fr;gap:40px;}
+@media(min-width:900px){.mfg-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;}}
+.mfg-grid p{font-size:16px;color:var(--on-surface-variant);line-height:var(--lh-relaxed);margin-bottom:16px;}
+.mfg-list{list-style:none;display:flex;flex-direction:column;gap:14px;}
+.mfg-list li{background:#fff;border:1px solid var(--line);border-radius:var(--radius-card);padding:16px 20px;font-size:14px;color:var(--on-surface-variant);}
+.mfg-list li b{color:var(--ink);display:block;margin-bottom:3px;font-size:15px;}
+.stats-band{background:var(--ink);color:var(--surface);}
+.stats-row{display:grid;grid-template-columns:repeat(2,1fr);gap:24px 32px;}
+@media(min-width:700px){.stats-row{grid-template-columns:repeat(4,1fr);}}
+.stat-item{text-align:center;}
+.stat-item b{display:block;font-family:var(--mono);font-size:30px;color:var(--sun-yellow);}
+.stat-item span{font-size:13px;color:rgba(246,248,247,0.7);text-transform:uppercase;letter-spacing:0.06em;}
+
+.cta-band{background:var(--tubby-blue);color:#fff;text-align:center;}
+.cta-band h2{color:#fff;font-size:clamp(26px,4vw,36px);}
+.cta-band p{color:rgba(255,255,255,0.85);margin:12px 0 26px;max-width:52ch;margin-left:auto;margin-right:auto;}
+.cta-band .btns{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
+.btn-white{background:#fff;color:var(--tubby-blue);}
+.btn-white:hover{background:var(--surface-container-low);}
+
+</style>
+<script src="../../image-slot.js"></script>
+</head>
+<body>
+
+<!-- HEADER:START (managed by build.js, edit partials/header.html) -->
+<header>
+  <div class="nav">
+    <div class="logo"><img src="../../assets/logo-badge.png" alt="Tubby Tanks"></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li class="nav-drop"><a href="products.html">Products</a>
+        <div class="nav-drop-menu">
+          <a href="products.html?cat=Water%20tanks">Water Tanks</a>
+          <a href="products.html?cat=Transport%20tanks">Transport Tanks</a>
+          <a href="products.html?cat=Septic%20tanks">Septic Tanks</a>
+          <a href="products.html?cat=Garden%20%26%20leisure">Garden &amp; Leisure</a>
+          <a href="products.html?cat=Farming">Farming</a>
+        </div>
+      </li>
+      <li><a href="know-your-size.html">Know Your Size</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button type="button" class="mob-toggle" id="mobToggle" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/></svg></button><div class="nav-right"><button type="button" class="ttc-icon" id="cartIconBtn" aria-label="View quote list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="ttc-label">Quote list</span><span class="ttc-badge" style="display:none">0</span></button><a class="btn btn-amber" href="https://wa.me/27826706724?text=Hi%2C%20I%27d%20like%20a%20quote">WhatsApp for a Quote</a></div>
+  </div>
+</header>
+<!-- HEADER:END -->
+
+<section class="hero-about">
+  <div class="wrap">
+    <div class="eyebrow">Who we are</div>
+    <h1>Water storage built to <em>last</em>, backed to the last drop.</h1>
+    <p>Tubby Tanks stocks poly, transport and mobile water tanks for homes, farms and job sites across the Garden Route, with every tank certified, warrantied, and matched to your site by a team that actually picks up the phone.</p>
+  </div>
+</section>
+
+<section class="story">
+  <div class="wrap">
+    <div class="section-head"><div class="eyebrow">Our story</div><h2>Service That Outlasts Every Sale</h2></div>
+    <div class="story-grid">
+      <div class="founder-letter" style="grid-column:1/-1;">
+        <p>I'm Cor Venter, the owner of Tubby Tanks. I've been a business owner and entrepreneur for over 20 years in the Garden Route. All my previous ventures taught me the same lesson: people don't remember the sale, they remember how you made them feel and if you delivered on your promise.</p>
+        <p>Tubby Tanks started because buying a water tank in the Garden Route usually means calling three stockists, waiting on quotes that never arrive, and still not knowing if the tank you end up with will hold up to the sun, the size you need, or its own warranty. We set out to fix that: certified tanks, a size calculator that tells you what you actually need, and a team that always stays available from order to delivery.</p>
+        <p>Every tank we sell is SANS-compliant, food-grade poly, backed by a manufacturer warranty. We deliver across the Garden Route, Hessequa and Overberg within a few working days, and we follow up after delivery to make sure it's set up right.</p>
+        <p>That's the whole business, really: service delivery and customer satisfaction, done properly, by someone who lives here and isn't going anywhere.</p>
+        <p style="margin-bottom:0;font-weight:700;color:var(--on-surface);">— Cor Venter, Founder, Tubby Tanks</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="values">
+  <div class="wrap">
+    <div class="section-head"><div class="eyebrow">How we work</div><h2>What we won't compromise on</h2></div>
+    <div class="value-grid">
+      <div class="value-card"><div class="num">01</div><h4>Certified, not just cheap</h4><p>Every tank is SANS 1731:2017 certified, ARMSA-approved and UV-stabilised for African conditions, because quality comes before the discount.</p></div>
+      <div class="value-card"><div class="num">02</div><h4>Right-sized, not oversold</h4><p>Our calculator recommends the tank that actually covers your need, since we'd rather you buy once than twice.</p></div>
+      <div class="value-card"><div class="num">03</div><h4>Delivered and followed up</h4><p>We confirm your delivery window before dispatch, ensure everything arrives as expected, and you can expect a follow-up call after every delivery.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-band">
+  <div class="wrap">
+    <div class="stats-row">
+      <div class="stat-item"><b>500L–10,000L</b><span>Sizes in stock</span></div>
+      <div class="stat-item"><b>9</b><span>Towns delivered to</span></div>
+      <div class="stat-item"><b>10 yr</b><span>Warranty on poly tanks</span></div>
+      <div class="stat-item"><b>17</b><span>Tanks &amp; kayaks in catalog</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Know your size, see your price</h2>
+    <p>Browse the full catalog or run the calculator to find the right tank for your household, farm or site.</p>
+    <div class="btns">
+      <a href="products.html" class="btn btn-white">Shop the catalog</a>
+      <a href="know-your-size.html" class="btn btn-outline" style="border:2px solid #fff;color:#fff;">Know Your Size</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER:START (managed by build.js, edit partials/footer.html) -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div style="text-align:center;"><div class="foot-logo"><img src="../../assets/logo-badge.png" alt="Tubby Tanks"></div><p style="max-width:38ch;font-size:14px;font-weight:700;margin:0 auto;">Quality tanks with service<br>to back it up.</p></div>
+      <div class="foot-col"><h5>Shop</h5><ul><li><a href="products.html?cat=Water%20tanks">Water tanks</a></li><li><a href="products.html?cat=Transport%20tanks">Transport tanks</a></li><li><a href="products.html?cat=Septic%20tanks">Septic tanks</a></li><li><a href="products.html?cat=Garden%20%26%20leisure">Garden &amp; leisure</a></li><li><a href="products.html?cat=Farming">Farming</a></li></ul></div>
+      <div class="foot-col"><h5>Get in touch</h5><ul><li><a class="foot-icon-link" href="mailto:cor@tubbytanks.co.za"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 6h18v12H3V6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 6l9 7 9-7" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>cor@tubbytanks.co.za</a></li><li><a class="foot-icon-link" href="tel:+27826706724"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1L6.6 10.8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>+27 82 670 6724</a></li></ul></div>
+      <div class="foot-col"><h5>Policies</h5><ul><li><a href="return-policy.html">Returns</a></li><li><a href="shipping-policy.html">Shipping</a></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Tubby Tanks. All prices in ZAR, subject to stock availability.</span></div>
+  </div>
+</footer>
+<!-- FOOTER:END -->
+
+<script>document.getElementById('mobToggle').addEventListener('click',function(){document.querySelector('.nav-links').classList.toggle('mob-open');});</script>
+<script src="./cart.js"></script>
+<script>document.getElementById('cartIconBtn').addEventListener('click', ()=>window.TTCart.open());</script>
+</body>
+</html>

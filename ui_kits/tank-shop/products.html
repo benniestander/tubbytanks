@@ -1,0 +1,189 @@
+<!-- @dsCard group="Tank Shop" viewport="1180x900" name="Products" subtitle="Catalog page with real Tank Zone products" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop — Tubby Tanks</title>
+<meta name="description" content="Shop water tanks, septic tanks, transport tanks, farming troughs and garden products. Certified, in stock, delivered across the Garden Route, Hessequa and Overberg.">
+<link rel="canonical" href="https://tubbytanks.co.za/ui_kits/tank-shop/products.html">
+<link rel="icon" type="image/png" href="../../assets/logo-badge.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shop — Tubby Tanks">
+<meta property="og:description" content="Shop water tanks, septic tanks, transport tanks, farming troughs and garden products. Certified, in stock, delivered across the Garden Route, Hessequa and Overberg.">
+<meta property="og:image" content="https://tubbytanks.co.za/assets/logo-badge.png">
+<meta property="og:url" content="https://tubbytanks.co.za/ui_kits/tank-shop/products.html">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../partials/site-header-footer.css">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--mono:var(--font-body);--line:var(--card-border);--line-dark:rgba(246,248,247,0.14);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font-body);color:var(--ink);background:var(--blue-deep);line-height:1.5;-webkit-font-smoothing:antialiased;}
+img{max-width:100%;display:block;}
+a{color:var(--tubby-blue);}a:hover{color:var(--blue-deep);}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;line-height:1.05;}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--sun-deep);display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--sun-deep);display:block;}
+:focus-visible{outline:3px solid var(--sun-yellow);outline-offset:2px;}
+.page-head{background:linear-gradient(180deg,var(--ink) 0%, var(--blue-deep) 100%);color:var(--surface);padding:96px 0 32px;}
+.page-head h1{font-size:clamp(34px,5vw,48px);color:var(--surface);letter-spacing:-0.02em;}
+.page-head p{color:rgba(246,248,247,0.8);margin-top:12px;max-width:56ch;}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:22px 0;}
+.chips{display:flex;gap:8px;flex-wrap:wrap;}
+.chip{font-family:var(--mono);font-size:13px;padding:8px 16px;border-radius:var(--radius-full);border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;}
+.chip.active{background:var(--tubby-blue);border-color:var(--tubby-blue);color:#fff;}
+.count-note{font-family:var(--mono);font-size:13px;color:rgba(246,248,247,0.75);}
+.prod-top{padding-top:8px;}
+.sort-select{font-family:var(--mono);font-size:13px;padding:8px 12px;border-radius:var(--radius-full);border:1px solid var(--line);background:#fff;color:var(--ink);}
+@media(max-width:640px){.sort-select{font-size:16px;}}
+.stock-tag{font-family:var(--mono);font-size:11px;color:#1a9c5c;display:flex;align-items:center;gap:5px;}
+.stock-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:#1a9c5c;display:block;}
+.cart-reminder{background:var(--sky,#EAF4FF);border:1px solid var(--tubby-blue);border-radius:var(--radius-card);padding:14px 18px;margin:20px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;}
+.cart-reminder button{border:none;background:var(--tubby-blue);color:#fff;font-family:inherit;font-weight:700;font-size:13px;padding:9px 16px;border-radius:var(--radius-full);cursor:pointer;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:20px;padding-bottom:72px;}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-card);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s ease, transform .15s ease;text-decoration:none;color:inherit;}
+.card:hover{box-shadow:var(--shadow-float);transform:translateY(-2px);color:inherit;}
+.card-img{background:var(--surface-container-low);aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding:18px;}
+.card-img img{max-height:100%;object-fit:contain;mix-blend-mode:multiply;}
+.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1;}
+.card-cat{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--sun-deep);}
+.card h3{font-size:17px;line-height:1.2;}
+.card p{font-size:13px;color:var(--on-surface-variant);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;}
+.price{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--tubby-blue);}
+.was{font-family:var(--mono);font-size:13px;color:var(--on-surface-variant);text-decoration:line-through;margin-right:8px;}
+.sale-tag{position:absolute;top:12px;left:12px;background:var(--sun-yellow);color:var(--ink);font-family:var(--mono);font-size:11px;font-weight:600;padding:4px 10px;border-radius:var(--radius-full);}
+.was{font-family:var(--mono);font-size:12px;color:var(--on-surface-variant);text-decoration:line-through;margin-right:6px;}
+.add-btn{border:1px solid var(--tubby-blue);background:#fff;color:var(--tubby-blue);font-family:inherit;font-weight:700;font-size:12.5px;padding:8px 14px;border-radius:var(--radius-full);cursor:pointer;white-space:nowrap;}
+.add-btn:hover{background:var(--tubby-blue);color:#fff;}
+.popular-tag{position:absolute;top:12px;left:12px;background:var(--tubby-blue);color:#fff;font-family:var(--mono);font-size:11px;font-weight:600;padding:4px 10px;border-radius:var(--radius-full);z-index:2;}
+.card-img{position:relative;}
+.view{font-size:13px;font-weight:700;color:var(--tubby-blue);}
+</style>
+</head>
+<body>
+<!-- HEADER:START (managed by build.js, edit partials/header.html) -->
+<header>
+  <div class="nav">
+    <div class="logo"><img src="../../assets/logo-badge.png" alt="Tubby Tanks"></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li class="nav-drop"><a href="products.html">Products</a>
+        <div class="nav-drop-menu">
+          <a href="products.html?cat=Water%20tanks">Water Tanks</a>
+          <a href="products.html?cat=Transport%20tanks">Transport Tanks</a>
+          <a href="products.html?cat=Septic%20tanks">Septic Tanks</a>
+          <a href="products.html?cat=Garden%20%26%20leisure">Garden &amp; Leisure</a>
+          <a href="products.html?cat=Farming">Farming</a>
+        </div>
+      </li>
+      <li><a href="know-your-size.html">Know Your Size</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button type="button" class="mob-toggle" id="mobToggle" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/></svg></button><div class="nav-right"><button type="button" class="ttc-icon" id="cartIconBtn" aria-label="View quote list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="ttc-label">Quote list</span><span class="ttc-badge" style="display:none">0</span></button><a class="btn btn-amber" href="https://wa.me/27826706724?text=Hi%2C%20I%27d%20like%20a%20quote">WhatsApp for a Quote</a></div>
+  </div>
+</header>
+<!-- HEADER:END -->
+<section class="page-head">
+  <div class="wrap">
+    <div class="eyebrow">Shop</div>
+    <h1>Water tanks, septic tanks and more</h1>
+    <p>Certified water tanks, septic tanks, transport tanks, farming troughs and garden products, delivered across the Garden Route, Hessequa and Overberg.</p>
+  </div>
+</section>
+<div class="wrap prod-top">
+  <div class="toolbar">
+    <div class="chips" id="chips"></div>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <select class="sort-select" id="sortSelect"><option value="default">Sort: Featured</option><option value="size-asc">Size: Small to large</option><option value="size-desc">Size: Large to small</option></select>
+      <span class="count-note" id="countNote"></span>
+    </div>
+  </div>
+  <div id="cartReminder"></div>
+  <div class="grid" id="grid"></div>
+</div>
+<!-- FOOTER:START (managed by build.js, edit partials/footer.html) -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div style="text-align:center;"><div class="foot-logo"><img src="../../assets/logo-badge.png" alt="Tubby Tanks"></div><p style="max-width:38ch;font-size:14px;font-weight:700;margin:0 auto;">Quality tanks with service<br>to back it up.</p></div>
+      <div class="foot-col"><h5>Shop</h5><ul><li><a href="products.html?cat=Water%20tanks">Water tanks</a></li><li><a href="products.html?cat=Transport%20tanks">Transport tanks</a></li><li><a href="products.html?cat=Septic%20tanks">Septic tanks</a></li><li><a href="products.html?cat=Garden%20%26%20leisure">Garden &amp; leisure</a></li><li><a href="products.html?cat=Farming">Farming</a></li></ul></div>
+      <div class="foot-col"><h5>Get in touch</h5><ul><li><a class="foot-icon-link" href="mailto:cor@tubbytanks.co.za"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 6h18v12H3V6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 6l9 7 9-7" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>cor@tubbytanks.co.za</a></li><li><a class="foot-icon-link" href="tel:+27826706724"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1L6.6 10.8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>+27 82 670 6724</a></li></ul></div>
+      <div class="foot-col"><h5>Policies</h5><ul><li><a href="return-policy.html">Returns</a></li><li><a href="shipping-policy.html">Shipping</a></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Tubby Tanks. All prices in ZAR, subject to stock availability.</span></div>
+  </div>
+</footer>
+<!-- FOOTER:END -->
+<script src="./products-data.js"></script>
+<script src="./cart.js"></script>
+<script>
+const POPULAR = ['5000l-vertical-water-tank','2500l-vertical-water-tank','1000l-transportation-tank'];
+// Categories advertised on the site, kept in this order. "Farming" is shown even
+// though no stock is assigned to it yet, so the homepage tile resolves correctly.
+const ADVERTISED_CATS = ['Water tanks','Septic tanks','Transport tanks','Garden & leisure','Farming','Kayaks'];
+const productCats = new Set(window.TANK_PRODUCTS.map(p=>p.cat));
+const cats = ['All',
+  ...ADVERTISED_CATS.filter(c => productCats.has(c) || c === 'Farming'),
+  ...[...productCats].filter(c => !ADVERTISED_CATS.includes(c))];
+const urlCat = new URLSearchParams(location.search).get('cat');
+const chipsEl = document.getElementById('chips'), gridEl = document.getElementById('grid'), noteEl = document.getElementById('countNote');
+let active = urlCat && cats.includes(urlCat) ? urlCat : 'All';
+function renderChips(){
+  chipsEl.innerHTML = cats.map(c=>`<button class="chip ${c===active?'active':''}" data-cat="${c}">${c}</button>`).join('');
+}
+function parseSize(title){ const m = title.match(/([\d,.\s]+)\s*L/i); return m ? parseFloat(m[1].replace(/[,\s]/g,'')) : 0; }
+function render(){
+  renderChips();
+  let list = window.TANK_PRODUCTS.filter(p=>active==='All'||p.cat===active);
+  const sort = document.getElementById('sortSelect').value;
+  if (sort==='size-asc') list = list.slice().sort((a,b)=>parseSize(a.title)-parseSize(b.title));
+  if (sort==='size-desc') list = list.slice().sort((a,b)=>parseSize(b.title)-parseSize(a.title));
+  noteEl.textContent = list.length + ' products';
+  if (!list.length){
+    gridEl.innerHTML = `
+      <div style="grid-column:1/-1;text-align:center;padding:56px 24px;border:1px solid var(--line);border-radius:var(--radius-card);background:#fff;">
+        <h3 style="font-size:20px;margin-bottom:8px;">Nothing listed here yet</h3>
+        <p style="color:var(--on-surface-variant);font-size:14px;margin-bottom:20px;">We're still adding stock to this category. Message us and we'll tell you what's available.</p>
+        <a class="btn btn-amber" href="https://wa.me/27826706724?text=Hi%2C%20I%27d%20like%20a%20quote">WhatsApp for a Quote</a>
+      </div>`;
+    return;
+  }
+  gridEl.innerHTML = list.map(p=>`
+    <div class="card">
+      <a href="product-${p.slug}.html" style="color:inherit;text-decoration:none;"><div class="card-img">${POPULAR.includes(p.slug)?'<span class="popular-tag">Popular</span>':''}<img src="${p.img}" alt="${p.title}"></div></a>
+      <div class="card-body">
+        <span class="card-cat">${p.cat}</span>
+        <a href="product-${p.slug}.html" style="color:inherit;text-decoration:none;"><h3>${p.title}</h3></a>
+        <p>${p.short}</p>
+        <div class="card-foot"><button type="button" class="add-btn" data-slug="${p.slug}" style="margin-left:auto;">Add to quote</button></div>
+      </div>
+    </div>`).join('');
+}
+document.getElementById('sortSelect').addEventListener('change', render);
+chipsEl.addEventListener('click', e=>{ if(e.target.dataset.cat){ active=e.target.dataset.cat; render(); } });
+gridEl.addEventListener('click', e=>{
+  if (e.target.classList.contains('add-btn')){
+    const p = window.TANK_PRODUCTS.find(x=>x.slug===e.target.dataset.slug);
+    window.TTCart.add(p);
+  }
+});
+render();
+document.getElementById('cartIconBtn').addEventListener('click', ()=>window.TTCart.open());
+(function(){
+  try{
+    const cart = JSON.parse(localStorage.getItem('tt_quote_cart'))||[];
+    const count = cart.reduce((s,it)=>s+it.qty,0);
+    if (count>0){
+      document.getElementById('cartReminder').innerHTML = '<div class="cart-reminder"><span>You have '+count+' item'+(count>1?'s':'')+' saved in your quote list.</span><button type="button" id="reminderGo">View quote list</button></div>';
+      document.getElementById('reminderGo').addEventListener('click', ()=>window.TTCart.open());
+    }
+  }catch(e){}
+})();
+</script>
+<script>document.getElementById('mobToggle').addEventListener('click',function(){document.querySelector('.nav-links').classList.toggle('mob-open');});</script>
+</body>
+</html>

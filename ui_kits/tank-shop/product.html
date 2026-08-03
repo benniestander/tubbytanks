@@ -1,0 +1,222 @@
+<!-- @dsCard group="Tank Shop" viewport="1180x900" name="Product detail" subtitle="Single product page (?slug=…)" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product — Tubby Tanks</title>
+<meta name="description" content="Certified poly water tanks, septic tanks and transport tanks with a 10-year manufacturer's warranty. Get a WhatsApp quote with delivery included.">
+<link rel="canonical" href="https://tubbytanks.co.za/ui_kits/tank-shop/product.html">
+<link rel="icon" type="image/png" href="../../assets/logo-badge.png">
+<link rel="stylesheet" href="../../styles.css">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../partials/site-header-footer.css">
+<style>
+:root{--mono:var(--font-body);--line:var(--card-border);--line-dark:rgba(246,248,247,0.14);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font-body);color:var(--ink);background:var(--surface);line-height:1.5;-webkit-font-smoothing:antialiased;}
+img{max-width:100%;display:block;}
+a{color:var(--tubby-blue);}a:hover{color:var(--blue-deep);}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+.prod-top{padding-top:54px;}
+@media(max-width:640px){.prod-top{padding-top:64px;}}
+@media(max-width:480px){.prod-top{padding-top:54px;}}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;line-height:1.08;}
+:focus-visible{outline:3px solid var(--sun-yellow);outline-offset:2px;}
+.crumbs{font-family:var(--mono);font-size:13px;padding:20px 0 0;color:var(--on-surface-variant);}
+.crumbs a{text-decoration:none;}
+.product{display:grid;grid-template-columns:1fr;gap:36px;padding:28px 0 64px;}
+@media(min-width:900px){.product{grid-template-columns:1fr 1fr;gap:56px;}}
+.p-img{background:var(--surface-container-low);border:1px solid var(--line);border-radius:var(--radius-card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:40px;position:sticky;top:112px;align-self:start;min-height:420px;}
+.p-img img{max-height:480px;object-fit:contain;mix-blend-mode:multiply;}
+@media(max-width:899px){.p-img{position:static;top:auto;}}
+.p-thumbs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+.p-thumb{width:56px;height:56px;padding:6px;border:2px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.p-thumb img{max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply;}
+.p-thumb.active{border-color:var(--tubby-blue);}
+.sale-tag{position:absolute;top:16px;left:16px;background:var(--sun-yellow);color:var(--ink);font-family:var(--mono);font-size:12px;font-weight:600;padding:5px 12px;border-radius:var(--radius-full);}
+.p-cat{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:0.12em;color:var(--sun-deep);margin-bottom:10px;display:block;}
+.p-info h1{font-size:clamp(28px,4vw,40px);letter-spacing:-0.01em;}
+.p-price{display:flex;align-items:baseline;gap:12px;margin:16px 0 4px;}
+.p-price b{font-family:var(--mono);font-size:22px;color:var(--tubby-blue);}
+.p-price s{font-family:var(--mono);font-size:18px;color:var(--on-surface-variant);}
+.vat{font-size:12px;color:var(--on-surface-variant);}
+.p-short{font-size:16px;color:var(--on-surface-variant);margin:14px 0 22px;line-height:1.6;}
+.p-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px;}
+.p-section{margin-top:26px;}
+.p-section h3{font-size:16px;margin-bottom:10px;}
+.p-section p{font-size:14px;color:var(--on-surface-variant);line-height:1.65;margin-bottom:10px;}
+.feats{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.feats li{font-size:14px;padding-left:24px;position:relative;color:var(--ink);}
+.feats li::before{content:"✓";position:absolute;left:0;color:var(--tubby-blue);font-weight:700;}
+.feats li b{font-weight:700;}
+.accordion{border-top:1px solid var(--line);margin-top:22px;}
+.acc-item{border-bottom:1px solid var(--line);}
+.acc-head{display:flex;align-items:center;justify-content:space-between;padding:16px 2px;cursor:pointer;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink);background:none;border:none;width:100%;text-align:left;font-family:var(--font-body);}
+.acc-head .plus{font-size:18px;font-weight:400;transition:transform .15s ease;}
+.acc-item.open .acc-head .plus{transform:rotate(45deg);}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .2s ease;}
+.acc-item.open .acc-body{max-height:600px;}
+.acc-body p,.acc-body li{font-size:13px;color:var(--on-surface-variant);line-height:1.6;padding-bottom:6px;}
+.acc-body ul{padding:0 0 14px 2px;list-style:none;}
+.acc-body a{font-size:13px;}
+.uses{display:flex;gap:8px;flex-wrap:wrap;}
+.use{font-family:var(--mono);font-size:12px;padding:7px 14px;border-radius:var(--radius-full);background:var(--surface-container-low);border:1px solid var(--line);}
+.trust{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;padding:18px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:6px;}
+.trust div b{display:block;font-family:var(--mono);font-size:14px;color:var(--tubby-blue);margin-bottom:2px;}
+.trust div span{font-size:12px;line-height:1.45;color:var(--on-surface-variant);display:block;}
+.related{padding:0 0 72px;}
+.related h2{font-size:24px;margin-bottom:20px;}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;}
+.rel-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-card);overflow:hidden;text-decoration:none;color:inherit;transition:box-shadow .15s ease;}
+.rel-card:hover{box-shadow:var(--shadow-float);color:inherit;}
+.rel-img{background:var(--surface-container-low);aspect-ratio:1.2;display:flex;align-items:center;justify-content:center;padding:14px;}
+.rel-img img{max-height:100%;object-fit:contain;mix-blend-mode:multiply;}
+.rel-body{padding:12px 14px 16px;}
+.rel-body h4{font-size:14px;margin-bottom:6px;}
+.rel-add{width:100%;margin-top:8px;border:1px solid var(--tubby-blue);background:#fff;color:var(--tubby-blue);font-family:inherit;font-weight:700;font-size:12.5px;padding:8px;border-radius:var(--radius-full);cursor:pointer;}
+.rel-add:hover{background:var(--tubby-blue);color:#fff;}
+.cart-reminder{background:var(--surface-container-low);border:1px solid var(--tubby-blue);border-radius:var(--radius-card);padding:12px 18px;margin:16px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px;}
+.cart-reminder button{border:none;background:var(--tubby-blue);color:#fff;font-family:inherit;font-weight:700;font-size:12.5px;padding:8px 14px;border-radius:var(--radius-full);cursor:pointer;}
+.rel-body .price{font-family:var(--mono);font-size:15px;font-weight:600;color:var(--tubby-blue);}
+.p-qty{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.p-qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:16px;}
+.p-qty span{font-size:15px;min-width:20px;text-align:center;font-weight:700;}
+</style>
+</head>
+<body>
+<!-- HEADER:START (managed by build.js, edit partials/header.html) -->
+<header>
+  <div class="nav">
+    <div class="logo"><img src="../../assets/logo-badge.png" alt="Tubby Tanks"></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li class="nav-drop"><a href="products.html">Products</a>
+        <div class="nav-drop-menu">
+          <a href="products.html?cat=Water%20tanks">Water Tanks</a>
+          <a href="products.html?cat=Transport%20tanks">Transport Tanks</a>
+          <a href="products.html?cat=Septic%20tanks">Septic Tanks</a>
+          <a href="products.html?cat=Garden%20%26%20leisure">Garden &amp; Leisure</a>
+          <a href="products.html?cat=Farming">Farming</a>
+        </div>
+      </li>
+      <li><a href="know-your-size.html">Know Your Size</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button type="button" class="mob-toggle" id="mobToggle" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/></svg></button><div class="nav-right"><button type="button" class="ttc-icon" id="cartIconBtn" aria-label="View quote list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="ttc-label">Quote list</span><span class="ttc-badge" style="display:none">0</span></button><a class="btn btn-amber" href="https://wa.me/27826706724?text=Hi%2C%20I%27d%20like%20a%20quote">WhatsApp for a Quote</a></div>
+  </div>
+</header>
+<!-- HEADER:END -->
+<div class="wrap prod-top">
+  <div id="cartReminder"></div>
+  <div class="crumbs"><a href="products.html">Shop</a> <span id="crumbCat"></span> / <span id="crumbTitle"></span></div>
+  <div class="product">
+    <div class="p-img" id="pImg"></div>
+    <div class="p-info">
+      <span class="p-cat" id="pCat"></span>
+      <h1 id="pTitle"></h1>
+      <span class="vat">Delivery included in quotation.</span>
+      <p class="p-short" id="pShort"></p>
+      <div class="p-qty"><button type="button" id="pQtyDec">−</button><span id="pQtyVal">1</span><button type="button" id="pQtyInc">+</button></div>
+      <div class="p-ctas">
+        <button type="button" class="btn btn-amber" id="pAddQuote">Add to quote</button>
+      </div>
+      <div class="trust">
+        <div><b>SANS-compliant poly</b><span>Food-grade, UV-stabilised material on every water tank we stock</span></div>
+        <div><b>Garden Route delivery</b><span>Delivered across the Garden Route, Hessequa and Overberg</span></div>
+        <div><b>10-year warranty</b><span>Manufacturer warranty registered at your address on delivery</span></div>
+      </div>
+      <div class="p-section"><h3>About this product</h3><div id="pInfo"></div></div>
+      <div class="p-section"><h3>Features &amp; benefits</h3><ul class="feats" id="pFeats"></ul></div>
+      <div class="p-section"><h3>Ideal uses</h3><div class="uses" id="pUses"></div></div>
+      <div class="accordion">
+        <div class="acc-item"><button class="acc-head">Return &amp; refund policy<span class="plus">+</span></button>
+          <div class="acc-body"><ul>
+            <li>No returns or exchanges once the delivery note is signed — inspect the product carefully before signing.</li>
+            <li>All products carry the manufacturer's warranty; defective items are repaired or replaced with proof of purchase.</li>
+            <li>Damaged or faulty on arrival? Refuse delivery and notify us immediately for a replacement.</li>
+          </ul><p><a href="return-policy.html">Read the full return &amp; warranty policy →</a></p></div>
+        </div>
+        <div class="acc-item"><button class="acc-head">Shipping info<span class="plus">+</span></button>
+          <div class="acc-body"><ul>
+            <li>Delivered within 2–7 business days from cleared payment.</li>
+            <li>Delivery fee quoted per order based on your location in the Garden Route.</li>
+            <li>Delivery area: the Garden Route, Hessequa and Overberg, with delivery further afield by arrangement.</li>
+            <li>You'll get a confirmation email with tracking once dispatched.</li>
+          </ul><p><a href="shipping-policy.html">Read the full shipping policy →</a></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <section class="related">
+    <h2>More in this range</h2>
+    <div class="rel-grid" id="relGrid"></div>
+  </section>
+</div>
+<!-- FOOTER:START (managed by build.js, edit partials/footer.html) -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div style="text-align:center;"><div class="foot-logo"><img src="../../assets/logo-badge.png" alt="Tubby Tanks"></div><p style="max-width:38ch;font-size:14px;font-weight:700;margin:0 auto;">Quality tanks with service<br>to back it up.</p></div>
+      <div class="foot-col"><h5>Shop</h5><ul><li><a href="products.html?cat=Water%20tanks">Water tanks</a></li><li><a href="products.html?cat=Transport%20tanks">Transport tanks</a></li><li><a href="products.html?cat=Septic%20tanks">Septic tanks</a></li><li><a href="products.html?cat=Garden%20%26%20leisure">Garden &amp; leisure</a></li><li><a href="products.html?cat=Farming">Farming</a></li></ul></div>
+      <div class="foot-col"><h5>Get in touch</h5><ul><li><a class="foot-icon-link" href="mailto:cor@tubbytanks.co.za"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 6h18v12H3V6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 6l9 7 9-7" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>cor@tubbytanks.co.za</a></li><li><a class="foot-icon-link" href="tel:+27826706724"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1L6.6 10.8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>+27 82 670 6724</a></li></ul></div>
+      <div class="foot-col"><h5>Policies</h5><ul><li><a href="return-policy.html">Returns</a></li><li><a href="shipping-policy.html">Shipping</a></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Tubby Tanks. All prices in ZAR, subject to stock availability.</span></div>
+  </div>
+</footer>
+<!-- FOOTER:END -->
+<script src="./products-data.js"></script>
+<script src="./cart.js"></script>
+<script>
+const slug = window.__TT_SLUG__ || new URLSearchParams(location.search).get('slug') || '5000l-vertical-water-tank';
+const p = window.TANK_PRODUCTS.find(x=>x.slug===slug) || window.TANK_PRODUCTS[0];
+document.title = p.title + ' — Tubby Tanks';
+document.getElementById('crumbCat').textContent = '/ ' + p.cat;
+document.getElementById('crumbTitle').textContent = p.title;
+const pGallery = (p.images && p.images.length > 1) ? p.images : [p.img];
+function renderGallery(activeSrc){
+  const main = activeSrc || pGallery[0];
+  document.getElementById('pImg').innerHTML = '<img id="pMainImg" src="'+main+'" alt="'+p.title+'">'
+    + (pGallery.length > 1 ? '<div class="p-thumbs">' + pGallery.map(src=>'<button type="button" class="p-thumb'+(src===main?' active':'')+'" data-src="'+src+'"><img src="'+src+'" alt=""></button>').join('') + '</div>' : '');
+  if (pGallery.length > 1) {
+    document.querySelectorAll('.p-thumb').forEach(btn=>{
+      btn.addEventListener('click', ()=> renderGallery(btn.dataset.src));
+    });
+  }
+}
+renderGallery();
+document.getElementById('pCat').textContent = p.cat;
+document.getElementById('pTitle').textContent = p.title;
+document.getElementById('pShort').textContent = p.short;
+document.getElementById('pInfo').innerHTML = p.info.split('\n\n').map(t=>'<p>'+t+'</p>').join('');
+document.getElementById('pFeats').innerHTML = p.feats.map(f=>{const i=f.indexOf(':');return '<li>'+(i>0?'<b>'+f.slice(0,i)+':</b>'+f.slice(i+1):f)+'</li>';}).join('');
+document.getElementById('pUses').innerHTML = p.uses.replace(/\.$/,'').split(', ').map(u=>'<span class="use">'+u+'</span>').join('');
+const rel = window.TANK_PRODUCTS.filter(x=>x.cat===p.cat && x.slug!==p.slug).slice(0,4);
+document.getElementById('relGrid').innerHTML = rel.map(r=>'<div class="rel-card"><a href="product-'+r.slug+'.html"><div class="rel-img"><img src="'+r.img+'" alt="'+r.title+'"></div><div class="rel-body"><h4>'+r.title+'</h4></div></a><div class="rel-body" style="padding-top:0"><button type="button" class="rel-add" data-slug="'+r.slug+'">Add to quote</button></div></div>').join('');
+document.querySelectorAll('.rel-add').forEach(btn=>btn.addEventListener('click', ()=>{
+  const rp = window.TANK_PRODUCTS.find(x=>x.slug===btn.dataset.slug);
+  if (rp) window.TTCart.add(rp);
+}));
+document.querySelectorAll('.acc-head').forEach(h=>h.addEventListener('click',()=>h.parentElement.classList.toggle('open')));
+let pQty = 1;
+const qtyEl = document.getElementById('pQtyVal');
+document.getElementById('pQtyInc').addEventListener('click', ()=>{ pQty++; qtyEl.textContent = pQty; });
+document.getElementById('pQtyDec').addEventListener('click', ()=>{ if(pQty>1){ pQty--; qtyEl.textContent = pQty; } });
+document.getElementById('pAddQuote').addEventListener('click', ()=>{ for(let i=0;i<pQty;i++) window.TTCart.add(p); });
+document.getElementById('cartIconBtn').addEventListener('click', ()=>window.TTCart.open());
+(function(){
+  try{
+    const cart = JSON.parse(localStorage.getItem('tt_quote_cart'))||[];
+    const count = cart.reduce((s,it)=>s+it.qty,0);
+    if (count>0){
+      document.getElementById('cartReminder').innerHTML = '<div class="cart-reminder"><span>You have '+count+' item'+(count>1?'s':'')+' saved in your quote list.</span><button type="button" id="reminderGo">View quote list</button></div>';
+      document.getElementById('reminderGo').addEventListener('click', ()=>window.TTCart.open());
+    }
+  }catch(e){}
+})();
+</script>
+<script>document.getElementById('mobToggle').addEventListener('click',function(){document.querySelector('.nav-links').classList.toggle('mob-open');});</script>
+</body>
+</html>

@@ -1,0 +1,567 @@
+<!-- @dsCard group="Tank Shop" viewport="1180x900" name="Tank Shop" subtitle="E-commerce site: calculator, catalog, quote drawer" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tubby Tanks — Know your size. See your price. Get it delivered.</title>
+<link rel="stylesheet" href="../../styles.css">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mono:'IBM Plex Mono',monospace;
+  --line:var(--card-border);
+  --line-dark:rgba(246,248,247,0.14);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-body);color:var(--ink);background:var(--surface);line-height:1.5;-webkit-font-smoothing:antialiased;}
+img{max-width:100%;display:block;}
+a{color:var(--tubby-blue);}
+a:hover{color:var(--blue-deep);}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;line-height:1.05;}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--sun-deep);display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--sun-deep);display:block;}
+:focus-visible{outline:3px solid var(--sun-yellow);outline-offset:2px;}
+@media (prefers-reduced-motion: reduce){*{animation-duration:0.001ms !important;transition-duration:0.001ms !important;}}
+
+header{position:sticky;top:0;z-index:50;background:#fff;color:var(--ink);border-bottom:1px solid var(--line);}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:6px 24px;max-width:1180px;margin:0 auto;min-height:96px;}
+.logo{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.logo img{height:78px;width:auto;}
+.nav-links{display:flex;gap:20px;list-style:none;font-size:14px;font-weight:600;margin-right:20px;}
+.nav-links a{text-decoration:none;color:inherit;opacity:0.85;transition:opacity .15s;}
+.nav-links a:hover{opacity:1;color:var(--tubby-blue);}
+.nav-right{display:flex;align-items:center;gap:16px;}
+.tel{font-family:var(--mono);font-size:13px;text-decoration:none;color:inherit;opacity:0.9;display:none;}
+.btn{font-family:var(--font-body);font-weight:700;font-size:14px;padding:12px 22px;border-radius:var(--radius-full);border:1px solid transparent;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:transform .12s ease, background .15s ease, box-shadow .15s ease;}
+.btn:active{transform:scale(0.97);}
+.btn-amber{background:var(--sun-yellow);color:var(--ink);box-shadow:var(--shadow-sun-glow);}
+.btn-amber:hover{background:var(--sun-deep);}
+.btn-outline{background:transparent;border:2px solid var(--line-dark);color:var(--surface);}
+.btn-outline:hover{border-color:var(--sun-yellow);color:var(--sun-yellow);}
+header .btn-outline{border-color:var(--tubby-blue);color:var(--tubby-blue);}
+header .btn-outline:hover{border-color:var(--blue-deep);color:var(--blue-deep);}
+.btn-dark{background:var(--tubby-blue);color:#fff;}
+.btn-dark:hover{background:var(--blue-deep);}
+@media(min-width:900px){.tel{display:block;}}
+@media(max-width:1080px){.nav-links{display:none;}}
+
+.hero{background:linear-gradient(180deg,var(--ink) 0%, var(--blue-deep) 100%);color:var(--surface);padding:64px 0 0;overflow:hidden;}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:40px;align-items:start;}
+@media(min-width:980px){.hero-grid{grid-template-columns:1.1fr 0.9fr;gap:56px;}}
+.hero h1{font-size:clamp(38px,6vw,60px);color:var(--surface);letter-spacing:-0.02em;}
+.hero h1 em{font-style:normal;color:var(--sun-yellow);}
+.hero p.lead{font-size:18px;color:rgba(246,248,247,0.8);max-width:46ch;margin-top:18px;line-height:var(--lh-loose);}
+.hero-ctas{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap;}
+.hero-stats{display:flex;gap:32px;margin-top:44px;padding:20px 24px;border:1px solid var(--line-dark);border-radius:12px;background:rgba(255,255,255,0.04);flex-wrap:wrap;}
+.stat b{display:block;font-family:var(--mono);font-size:22px;color:var(--sun-yellow);}
+.stat span{font-size:12px;color:rgba(246,248,247,0.65);text-transform:uppercase;letter-spacing:0.06em;}
+
+.calc-card{background:#fff;color:var(--ink);border-radius:var(--radius-card);padding:26px;box-shadow:var(--shadow-float);position:relative;margin-bottom:-80px;}
+.calc-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;}
+.calc-head h3{font-size:20px;}
+.tabs{display:flex;background:var(--surface-container-low);border-radius:var(--radius-full);padding:4px;margin-bottom:18px;}
+.tab{flex:1;text-align:center;padding:9px 6px;font-size:13px;font-weight:700;border-radius:var(--radius-full);cursor:pointer;border:none;background:transparent;color:var(--on-surface-variant);font-family:var(--font-body);}
+.tab.active{background:var(--tubby-blue);color:#fff;}
+.calc-body{display:grid;grid-template-columns:1fr;gap:14px;}
+.field label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--on-surface-variant);display:block;margin-bottom:6px;}
+.field input,.field select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:var(--radius-input);font-family:var(--mono);font-size:15px;background:var(--surface-container-low);color:var(--ink);}
+.calc-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.calc-result{margin-top:18px;padding:18px;background:var(--surface-container-low);border-radius:var(--radius-card);display:flex;align-items:center;gap:18px;}
+.gauge{width:46px;height:64px;flex-shrink:0;}
+.calc-result-text b{font-family:var(--mono);font-size:26px;display:block;color:var(--tubby-blue);}
+.calc-result-text span{font-size:12px;color:var(--on-surface-variant);}
+.calc-match{margin-top:12px;font-size:13px;color:var(--on-surface-variant);}
+.calc-match strong{color:var(--ink);}
+.calc-cta{margin-top:14px;width:100%;justify-content:center;}
+@media(min-width:980px){.calc-card{margin-bottom:-64px;}}
+
+.trust{background:var(--surface);padding:100px 0 40px;}
+@media(min-width:980px){.trust{padding-top:120px;}}
+.trust-row{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 32px;border-top:1px solid var(--line);padding-top:28px;}
+@media(min-width:700px){.trust-row{grid-template-columns:repeat(4,1fr);}}
+.trust-item{font-size:14px;}
+.trust-item b{display:block;font-family:var(--font-display);font-size:15px;margin-bottom:4px;}
+.trust-item span{color:var(--on-surface-variant);}
+
+section{padding:72px 0;}
+.section-head{max-width:640px;margin-bottom:40px;}
+.section-head h2{font-size:clamp(28px,4vw,40px);}
+.section-head p{color:var(--on-surface-variant);margin-top:12px;font-size:16px;line-height:var(--lh-relaxed);}
+
+.products{background:var(--surface);}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;}
+.filter-chip{font-family:var(--mono);font-size:12px;padding:8px 16px;border-radius:var(--radius-full);border:1px solid var(--line);background:transparent;cursor:pointer;color:var(--on-surface-variant);}
+.filter-chip.active{background:var(--tubby-blue);color:#fff;border-color:var(--tubby-blue);}
+.grid-products{display:grid;grid-template-columns:1fr;gap:20px;}
+@media(min-width:640px){.grid-products{grid-template-columns:repeat(2,1fr);}}
+@media(min-width:980px){.grid-products{grid-template-columns:repeat(3,1fr);}}
+.card{border:1px solid var(--line);border-radius:var(--radius-card);overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:box-shadow .15s ease, transform .15s ease, border-color .15s ease;}
+.card:hover{box-shadow:var(--shadow-card-hover);transform:translateY(-4px);border-color:var(--tubby-blue);}
+.card-media{background:var(--surface-container-low);height:190px;display:flex;align-items:center;justify-content:center;position:relative;}
+.card-media .cap-tag{position:absolute;top:12px;left:12px;background:var(--ink);color:#fff;font-family:var(--mono);font-size:11px;padding:4px 10px;border-radius:var(--radius-full);}
+.card-media .sale-tag{position:absolute;top:12px;right:12px;background:var(--sun-yellow);color:var(--ink);font-family:var(--mono);font-size:11px;padding:4px 10px;border-radius:var(--radius-full);font-weight:700;}
+.card-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1;}
+.card-body h4{font-size:17px;font-family:var(--font-body);font-weight:700;}
+.card-meta{font-size:12px;color:var(--on-surface-variant);font-family:var(--mono);text-transform:capitalize;}
+.price-row{display:flex;align-items:baseline;gap:8px;margin-top:auto;padding-top:8px;}
+.price-now{font-family:var(--mono);font-size:20px;font-weight:600;color:var(--tubby-blue);}
+.price-was{font-family:var(--mono);font-size:13px;color:var(--on-surface-variant);text-decoration:line-through;}
+.card-actions{display:flex;gap:8px;margin-top:6px;}
+.btn-add{flex:1;justify-content:center;font-size:13px;padding:10px 12px;}
+.photo-note{grid-column:1/-1;font-size:12px;color:var(--on-surface-variant);font-family:var(--mono);border:1px dashed var(--line);padding:12px 14px;border-radius:var(--radius);margin-top:6px;}
+.tank-illust{width:78px;height:110px;}
+
+.compare{background:var(--ink);color:var(--surface);}
+.compare .section-head p{color:rgba(246,248,247,0.7);}
+.table-wrap{overflow-x:auto;border:1px solid var(--line-dark);border-radius:var(--radius-md);}
+table{width:100%;border-collapse:collapse;min-width:720px;}
+th,td{text-align:left;padding:14px 16px;font-size:14px;border-bottom:1px solid var(--line-dark);}
+th{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--sun-yellow);background:rgba(255,255,255,0.03);}
+tr:last-child td{border-bottom:none;}
+td.tname{font-weight:700;}
+td .price-band{font-family:var(--mono);color:var(--sun-yellow);}
+
+.how{background:var(--surface);}
+.steps{display:grid;grid-template-columns:1fr;gap:24px;}
+@media(min-width:800px){.steps{grid-template-columns:repeat(4,1fr);}}
+.step{border-top:2px solid var(--tubby-blue);padding-top:16px;}
+.step .num{font-family:var(--mono);font-size:12px;color:var(--on-surface-variant);}
+.step h4{font-size:17px;font-weight:700;margin:6px 0 8px;}
+.step p{font-size:14px;color:var(--on-surface-variant);}
+
+.cases{background:var(--surface-container-low);}
+.case-grid{display:grid;grid-template-columns:1fr;gap:20px;}
+@media(min-width:800px){.case-grid{grid-template-columns:repeat(3,1fr);}}
+.case-card{background:#fff;border-radius:var(--radius-card);padding:22px;border:1px solid var(--line);}
+.case-top{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--tubby-blue);color:var(--sun-yellow);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:15px;flex-shrink:0;}
+.case-top div b{display:block;font-size:14px;}
+.case-top div span{font-size:12px;color:var(--on-surface-variant);}
+.case-figure{font-family:var(--mono);font-size:26px;color:var(--tubby-blue);margin:6px 0;}
+.case-card p{font-size:14px;color:var(--on-surface-variant);}
+.case-note{margin-top:18px;font-family:var(--mono);font-size:12px;color:var(--on-surface-variant);border:1px dashed var(--line);padding:12px 14px;border-radius:var(--radius);}
+
+.faq{background:var(--surface);}
+.faq-list{border-top:1px solid var(--line);max-width:820px;}
+.faq-item{border-bottom:1px solid var(--line);}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:20px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-family:var(--font-body);font-weight:700;font-size:16px;color:var(--ink);}
+.faq-q .plus{font-family:var(--mono);font-size:20px;color:var(--tubby-blue);transition:transform .15s;}
+.faq-item.open .plus{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .2s ease;}
+.faq-a p{font-size:14px;color:var(--on-surface-variant);padding-bottom:20px;max-width:64ch;line-height:var(--lh-relaxed);}
+
+.drawer-toggle{position:fixed;bottom:22px;right:22px;z-index:60;background:var(--sun-yellow);color:var(--ink);border:none;border-radius:var(--radius-full);padding:14px 22px;font-family:var(--font-body);font-weight:700;font-size:14px;box-shadow:var(--shadow-sun-glow);cursor:pointer;display:flex;align-items:center;gap:8px;}
+.drawer-toggle .count{background:var(--ink);color:var(--sun-yellow);border-radius:50%;width:20px;height:20px;font-family:var(--mono);font-size:11px;display:flex;align-items:center;justify-content:center;}
+.drawer{position:fixed;top:0;right:0;height:100%;width:100%;max-width:400px;background:#fff;z-index:70;box-shadow:-20px 0 40px rgba(0,0,0,0.25);transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;}
+.drawer.open{transform:translateX(0);}
+.drawer-head{padding:20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;}
+.drawer-head h3{font-size:19px;}
+.drawer-close{background:none;border:none;font-size:22px;cursor:pointer;font-family:var(--mono);color:var(--ink);}
+.drawer-items{flex:1;overflow-y:auto;padding:16px 20px;}
+.drawer-item{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;}
+.drawer-item button{background:none;border:none;color:var(--on-surface-variant);font-family:var(--mono);cursor:pointer;font-size:12px;text-decoration:underline;}
+.drawer-empty{color:var(--on-surface-variant);font-size:14px;padding:20px 0;}
+.drawer-foot{padding:20px;border-top:1px solid var(--line);}
+.drawer-foot .total{display:flex;justify-content:space-between;font-family:var(--mono);font-size:16px;margin-bottom:14px;font-weight:700;}
+.overlay{position:fixed;inset:0;background:rgba(11,32,39,0.5);z-index:65;opacity:0;pointer-events:none;transition:opacity .2s;}
+.overlay.open{opacity:1;pointer-events:auto;}
+
+.quote-form{background:var(--tubby-blue);color:#fff;}
+.quote-form .section-head p{color:rgba(255,255,255,0.82);}
+.form-shell{background:#fff;color:var(--ink);border-radius:var(--radius-card);padding:28px;max-width:640px;}
+.form-row{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:14px;}
+@media(min-width:600px){.form-row.two{grid-template-columns:1fr 1fr;}}
+.form-row label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--on-surface-variant);display:block;margin-bottom:6px;}
+.form-row input,.form-row select,.form-row textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:var(--radius-input);font-family:var(--font-body);font-size:15px;background:var(--surface-container-low);}
+.form-note{font-size:12px;color:var(--on-surface-variant);margin-top:10px;}
+.confirm{display:none;padding:16px;background:var(--surface-container-low);border-radius:var(--radius-md);font-size:14px;margin-top:14px;}
+.confirm.show{display:block;}
+
+footer{background:var(--ink);color:rgba(246,248,247,0.75);padding:56px 0 28px;}
+.foot-grid{display:grid;grid-template-columns:1fr;gap:32px;}
+@media(min-width:800px){.foot-grid{grid-template-columns:1.4fr 1fr 1fr;}}
+.foot-logo img{height:28px;filter:brightness(0) invert(1);margin-bottom:10px;}
+.foot-col h5{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--sun-yellow);margin-bottom:14px;}
+.foot-col ul{list-style:none;font-size:14px;}
+.foot-col li{margin-bottom:9px;}
+.foot-col a{text-decoration:none;color:inherit;opacity:0.9;}
+.foot-col a:hover{color:var(--sun-yellow);}
+.foot-bottom{margin-top:44px;padding-top:20px;border-top:1px solid var(--line-dark);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo"><img src="../../assets/logo-horizontal.png" alt="Tubby Tanks"></div>
+    <ul class="nav-links">
+      <li><a href="#calculator">Size calculator</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#compare">Compare</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#quote">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="tel" href="tel:+27000000000">0800 000 000</a>
+      <a class="btn btn-amber" href="#calculator">Get instant quote</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Water storage, sized right</div>
+        <h1>Know your size.<br>See your <em>price</em>.<br>Get it delivered.</h1>
+        <p class="lead">Tubby Tanks stocks poly, transport, and mobile water tanks for homes, farms and sites across South Africa. Every tank on this site has a real price on it. No "contact us for a quote" walls.</p>
+        <div class="hero-ctas">
+          <a href="#shop" class="btn btn-amber">Shop tanks</a>
+          <a href="#calculator" class="btn btn-outline">Calculate my size ↓</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>500L–10,000L</b><span>Sizes in stock</span></div>
+          <div class="stat"><b>9</b><span>Provinces delivered to</span></div>
+          <div class="stat"><b>10 yr</b><span>Warranty on poly tanks</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="calc-card" id="calculator">
+          <div class="calc-head"><h3>Tank size calculator</h3></div>
+          <div class="tabs">
+            <button class="tab active" data-mode="household">Household backup</button>
+            <button class="tab" data-mode="harvest">Rainwater harvesting</button>
+          </div>
+          <div class="calc-body" id="household-fields">
+            <div class="calc-row">
+              <div class="field"><label for="people">People in household</label><input type="number" id="people" value="4" min="1"></div>
+              <div class="field"><label for="days">Backup days wanted</label><input type="number" id="days" value="5" min="1"></div>
+            </div>
+            <div class="field">
+              <label for="usage">Litres per person, per day</label>
+              <select id="usage">
+                <option value="80">Careful use — 80L</option>
+                <option value="130" selected>Average household — 130L</option>
+                <option value="180">Generous use — 180L</option>
+              </select>
+            </div>
+          </div>
+          <div class="calc-body" id="harvest-fields" style="display:none;">
+            <div class="calc-row">
+              <div class="field"><label for="roof">Roof area (m²)</label><input type="number" id="roof" value="120" min="1"></div>
+              <div class="field"><label for="rainfall">Avg monthly rainfall (mm)</label><input type="number" id="rainfall" value="65" min="1"></div>
+            </div>
+            <p style="font-size:12px;color:var(--on-surface-variant);">Estimate assumes an 80% collection efficiency, typical for a clean corrugated or tiled roof.</p>
+          </div>
+          <div class="calc-result">
+            <svg class="gauge" viewBox="0 0 46 64" id="gaugeSvg">
+              <rect x="1" y="1" width="44" height="62" rx="8" fill="none" stroke="var(--ink)" stroke-width="2"/>
+              <rect id="gaugeFill" x="3" y="40" width="40" height="21" rx="4" fill="var(--tubby-blue)"/>
+            </svg>
+            <div class="calc-result-text"><b id="litresNeeded">2,600 L</b><span id="litresLabel">recommended minimum storage</span></div>
+          </div>
+          <div class="calc-match">Closest in-stock match: <strong id="matchName">2 500L Vertical Water Tank</strong> — <strong id="matchPrice">from R3,450</strong></div>
+          <a href="#shop" class="btn btn-dark calc-cta">See this tank and similar sizes</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="wrap">
+    <div class="trust-row">
+      <div class="trust-item"><b>SANS-compliant poly</b><span>Food-grade, UV-stabilised material on every water tank we stock</span></div>
+      <div class="trust-item"><b>Nationwide delivery</b><span>Gauteng next-day where stock allows, 2–5 days elsewhere</span></div>
+      <div class="trust-item"><b>10-year warranty</b><span>Manufacturer warranty registered at your address on delivery</span></div>
+      <div class="trust-item"><b>Real stock, real prices</b><span>What you see on the card is what you pay, no quote wall</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="products" id="shop">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">In stock now</div>
+      <h2>Shop by size</h2>
+      <p>Every tank shows its price up front. Add a few to your quote and send one request, we don't make you go stockist-hunting.</p>
+    </div>
+    <div class="filter-row" id="filterRow">
+      <button class="filter-chip active" data-filter="all">All</button>
+      <button class="filter-chip" data-filter="vertical">Vertical</button>
+      <button class="filter-chip" data-filter="space-saver">Space-saver</button>
+      <button class="filter-chip" data-filter="transport">Transport &amp; mobile</button>
+      <button class="filter-chip" data-filter="other">Other</button>
+    </div>
+    <div class="grid-products" id="productGrid"></div>
+  </div>
+</section>
+
+<section class="compare" id="compare">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Not sure which type</div>
+      <h2>Compare tank types</h2>
+      <p>Straight comparison, no marketing fog. Match the row to what you're actually trying to solve.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Type</th><th>Capacity range</th><th>Price band</th><th>Best for</th><th>Warranty</th></tr></thead>
+        <tbody>
+          <tr><td class="tname">Space-Saver Vertical</td><td>500L – 1,000L</td><td class="price-band">R1,170 – R1,850</td><td>Tight stands, patios, small backup where floor space is limited</td><td>10 years</td></tr>
+          <tr><td class="tname">Vertical Water Tank</td><td>2,500L – 10,000L</td><td class="price-band">R3,450 – R14,350</td><td>Household backup, boreholes, rainwater harvesting</td><td>10 years</td></tr>
+          <tr><td class="tname">Horizontal Tank</td><td>1,000L – 5,000L</td><td class="price-band">R2,200 – R9,800</td><td>Low-clearance sites, trailers, bakkie-mounted setups</td><td>7 years</td></tr>
+          <tr><td class="tname">Transportation Tank</td><td>2,500L – 5,000L</td><td class="price-band">R11,500 – R24,000</td><td>Moving water between sites, construction, farm bulk transport</td><td>5 years</td></tr>
+          <tr><td class="tname">Mobile Tank (on stand/wheels)</td><td>200L – 1,000L</td><td class="price-band">R1,800 – R4,600</td><td>Events, temporary sites, small construction use</td><td>3 years</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <div class="section-head"><div class="eyebrow">From click to delivery</div><h2>How buying works</h2></div>
+    <div class="steps">
+      <div class="step"><div class="num">01</div><h4>Size it</h4><p>Use the calculator or browse by litres. The price is on the card, every time.</p></div>
+      <div class="step"><div class="num">02</div><h4>Add to quote</h4><p>One tank or five, add them to your quote drawer without losing your place on the page.</p></div>
+      <div class="step"><div class="num">03</div><h4>One-step request</h4><p>Send your name, area and phone number once. No account, no stockist search.</p></div>
+      <div class="step"><div class="num">04</div><h4>Delivered &amp; registered</h4><p>We confirm delivery timing and your warranty is registered to your address automatically.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cases">
+  <div class="wrap">
+    <div class="section-head"><div class="eyebrow">From Tubby Tanks customers</div><h2>What real orders look like</h2></div>
+    <div class="case-grid">
+      <div class="case-card"><div class="case-top"><div class="avatar">PM</div><div><b>Piet M.</b><span>Bronkhorstspruit, Gauteng</span></div></div><div class="case-figure">10,000L</div><p>Replaced a cracked concrete reservoir on the smallholding with two linked vertical tanks. Livestock water held through a three-week municipal outage without needing a single water truck delivery.</p></div>
+      <div class="case-card"><div class="case-top"><div class="avatar">ND</div><div><b>Nomvula D.</b><span>Polokwane, Limpopo</span></div></div><div class="case-figure">2,500L</div><p>Added roof harvesting to a 4-person household after repeat low-pressure days. Now covers roughly 9 days of full household use before needing a top-up.</p></div>
+      <div class="case-card"><div class="case-top"><div class="avatar">SB</div><div><b>Sarel B.</b><span>Nelspruit, Mpumalanga</span></div></div><div class="case-figure">5,000L</div><p>Bought a transportation tank to move borehole water between two irrigation blocks. Cut a daily 40-minute round trip down to twice a week.</p></div>
+    </div>
+    <div class="case-note">Placeholder case studies — swap in three or four real Tubby Tanks orders (name, town, litres, and the specific outcome) before this goes live. Ask permission before using a customer's full name.</div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="section-head"><div class="eyebrow">Before you order</div><h2>Straight answers</h2></div>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item open"><button class="faq-q"><span>Do you install the tank, or just deliver it?</span><span class="plus">+</span></button><div class="faq-a"><p>We deliver every tank to your door or site. Installation (stand, plumbing, connection to your supply) is handled by a local installer we can put you in touch with on request — it isn't bundled into the tank price automatically, so ask for an installation quote when you place your order if you need it.</p></div></div>
+      <div class="faq-item"><button class="faq-q"><span>Where do you deliver, and how long does it take?</span><span class="plus">+</span></button><div class="faq-a"><p>Gauteng deliveries usually go out next working day where the size is in stock. Other provinces typically take 2–5 working days depending on the tank size and route. We'll confirm an exact window when we contact you after your quote request, before anything is dispatched.</p></div></div>
+      <div class="faq-item"><button class="faq-q"><span>What warranty do I actually get?</span><span class="plus">+</span></button><div class="faq-a"><p>Poly water tanks carry a 10-year manufacturer warranty against manufacturing defects, cracking, and UV degradation under normal use. Transport and mobile tanks carry shorter warranties (see the comparison table above). Warranty is registered against your delivery address automatically, no separate form to fill in.</p></div></div>
+      <div class="faq-item"><button class="faq-q"><span>Are these tanks SANS/SABS compliant?</span><span class="plus">+</span></button><div class="faq-a"><p>Yes. Our poly tanks are manufactured to SANS 1731 standards for water storage tanks, using food-grade, UV-stabilised material safe for drinking water storage. We can send the compliance certificate for your specific tank on request, no need to dig through a badge wall to find it.</p></div></div>
+      <div class="faq-item"><button class="faq-q"><span>Can I return or exchange a tank if it's the wrong size?</span><span class="plus">+</span></button><div class="faq-a"><p>If a tank hasn't been installed or filled, we'll exchange it for a different size within 7 days of delivery, you just cover the collection and redelivery cost. Once a tank has been plumbed in or filled, it can't be returned.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="quote-form" id="quote">
+  <div class="wrap">
+    <div class="section-head"><div class="eyebrow">One step, that's it</div><h2 style="color:#fff;">Get your delivery quote</h2><p>No account, no stockist search. Tell us what you need and where, we'll confirm price and timing directly.</p></div>
+    <div class="form-shell">
+      <form id="quoteForm">
+        <div class="form-row two"><div><label for="fname">Full name</label><input type="text" id="fname" required></div><div><label for="fphone">Phone number</label><input type="tel" id="fphone" required></div></div>
+        <div class="form-row two"><div><label for="femail">Email</label><input type="email" id="femail" required></div><div><label for="farea">Delivery area / town</label><input type="text" id="farea" required></div></div>
+        <div class="form-row"><div><label for="fnotes">What do you need? (tank size, quantity, installation help)</label><textarea id="fnotes" rows="3"></textarea></div></div>
+        <button type="submit" class="btn btn-amber" style="width:100%;justify-content:center;">Send quote request</button>
+        <p class="form-note">We reply within one working day with a firm price and delivery date. Items in your quote drawer are attached automatically.</p>
+      </form>
+      <div class="confirm" id="confirmBox">Thanks — your request is in. We'll contact you at the phone number or email you gave us within one working day.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><div class="foot-logo"><img src="../../assets/logo-horizontal.png" alt="Tubby Tanks"></div><p style="max-width:38ch;font-size:14px;">Water storage, sized right and priced upfront, for homes, farms and job sites across South Africa.</p></div>
+      <div class="foot-col"><h5>Shop</h5><ul><li><a href="#shop">Vertical tanks</a></li><li><a href="#shop">Space-saver tanks</a></li><li><a href="#shop">Transport &amp; mobile</a></li><li><a href="#compare">Compare types</a></li></ul></div>
+      <div class="foot-col"><h5>Get in touch</h5><ul><li><a href="mailto:hello@tubbytanks.co.za">hello@tubbytanks.co.za</a></li><li><a href="tel:+27000000000">0800 000 000</a></li><li><a href="#faq">Delivery &amp; warranty FAQ</a></li></ul></div>
+      <div class="foot-col"><h5>Policies</h5><ul><li><a href="return-policy.html">Returns</a></li><li><a href="shipping-policy.html">Shipping</a></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Tubby Tanks. All prices in ZAR, subject to stock availability.</span><span>Built for South African households, farms and sites.</span></div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<button class="drawer-toggle" id="drawerToggle">Quote <span class="count" id="drawerCount">0</span></button>
+<div class="drawer" id="drawer">
+  <div class="drawer-head"><h3>Your quote</h3><button class="drawer-close" id="drawerClose">×</button></div>
+  <div class="drawer-items" id="drawerItems"><p class="drawer-empty">No items yet. Add a tank from the shop below.</p></div>
+  <div class="drawer-foot"><div class="total"><span>Estimated total</span><span id="drawerTotal">R0</span></div><a href="#quote" class="btn btn-dark" style="width:100%;justify-content:center;" id="drawerCheckout">Request this quote</a></div>
+</div>
+
+<script>
+const products = [
+  {id:'p1', name:'500L Space-Saver Water Tank', cat:'space-saver', litres:500, price:1170, was:null},
+  {id:'p2', name:'750L Space-Saver Water Tank', cat:'space-saver', litres:750, price:1650, was:null},
+  {id:'p3', name:'1000L Space-Saver Water Tank', cat:'space-saver', litres:1000, price:1850, was:null},
+  {id:'p4', name:'2500L Vertical Water Tank', cat:'vertical', litres:2500, price:3450, was:null},
+  {id:'p5', name:'5000L Vertical Water Tank', cat:'vertical', litres:5000, price:8200, was:null},
+  {id:'p6', name:'10 000L Vertical Water Tank', cat:'vertical', litres:10000, price:14350, was:16999},
+  {id:'p7', name:'5000L Transportation Tank', cat:'transport', litres:5000, price:24000, was:null},
+  {id:'p8', name:'1000L Mobile Tank (on stand)', cat:'transport', litres:1000, price:4600, was:null},
+  {id:'p9', name:'Tiny Pool', cat:'other', litres:1500, price:4500, was:null},
+];
+
+function tankSvg(fillPct){
+  const clampFill = Math.max(6, Math.min(94, fillPct));
+  return `<svg class="tank-illust" viewBox="0 0 78 110" xmlns="http://www.w3.org/2000/svg">
+    <rect x="6" y="10" width="66" height="92" rx="18" fill="none" stroke="var(--ink)" stroke-width="3"/>
+    <rect x="9" y="${10 + (92 * (1 - clampFill/100))}" width="60" height="${92 * (clampFill/100) - 3}" rx="8" fill="var(--blue-light)"/>
+    <rect x="6" y="2" width="66" height="10" rx="5" fill="var(--ink)"/>
+  </svg>`;
+}
+
+function renderProducts(filter){
+  const grid = document.getElementById('productGrid');
+  const list = filter === 'all' ? products : products.filter(p => p.cat === filter);
+  grid.innerHTML = list.map(p => {
+    const fillPct = Math.min(95, 20 + (p.litres/10000)*75);
+    return `<div class="card">
+      <div class="card-media">
+        ${p.was ? `<div class="sale-tag">On sale</div>` : ''}
+        <div class="cap-tag">${p.litres.toLocaleString()} L</div>
+        ${tankSvg(fillPct)}
+      </div>
+      <div class="card-body">
+        <h4>${p.name}</h4>
+        <div class="card-meta">${p.cat.replace('-', ' ')} · food-grade poly</div>
+        <div class="price-row">
+          ${p.was ? `<span class="price-was">R${p.was.toLocaleString()}</span>` : ''}
+          <span class="price-now">R${p.price.toLocaleString()}</span>
+        </div>
+        <div class="card-actions"><button class="btn btn-dark btn-add" data-id="${p.id}">Add to quote</button></div>
+      </div>
+    </div>`;
+  }).join('');
+  document.querySelectorAll('.btn-add').forEach(btn => btn.addEventListener('click', () => addToQuote(btn.dataset.id)));
+}
+
+document.querySelectorAll('.filter-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    renderProducts(chip.dataset.filter);
+  });
+});
+renderProducts('all');
+(function(){
+  const note = document.createElement('div');
+  note.className = 'photo-note';
+  note.textContent = 'Illustration placeholders shown above — swap each card image for real photography of Tubby Tanks stock before launch.';
+  document.getElementById('productGrid').after(note);
+})();
+
+let quote = [];
+function addToQuote(id){
+  const p = products.find(x => x.id === id);
+  const existing = quote.find(x => x.id === id);
+  if (existing) existing.qty += 1; else quote.push({...p, qty:1});
+  renderDrawer();
+  openDrawer();
+}
+function removeFromQuote(id){
+  quote = quote.filter(x => x.id !== id);
+  renderDrawer();
+}
+function renderDrawer(){
+  const itemsEl = document.getElementById('drawerItems');
+  const countEl = document.getElementById('drawerCount');
+  const totalEl = document.getElementById('drawerTotal');
+  countEl.textContent = quote.reduce((s,i) => s + i.qty, 0);
+  if (quote.length === 0){
+    itemsEl.innerHTML = '<p class="drawer-empty">No items yet. Add a tank from the shop below.</p>';
+    totalEl.textContent = 'R0';
+    return;
+  }
+  itemsEl.innerHTML = quote.map(i => `
+    <div class="drawer-item">
+      <span>${i.name} × ${i.qty}</span>
+      <span style="text-align:right;">R${(i.price*i.qty).toLocaleString()}<br><button data-id="${i.id}">remove</button></span>
+    </div>
+  `).join('');
+  itemsEl.querySelectorAll('button').forEach(b => b.addEventListener('click', () => removeFromQuote(b.dataset.id)));
+  const total = quote.reduce((s,i) => s + i.price*i.qty, 0);
+  totalEl.textContent = 'R' + total.toLocaleString();
+}
+function openDrawer(){document.getElementById('drawer').classList.add('open'); document.getElementById('overlay').classList.add('open');}
+function closeDrawer(){document.getElementById('drawer').classList.remove('open'); document.getElementById('overlay').classList.remove('open');}
+document.getElementById('drawerToggle').addEventListener('click', openDrawer);
+document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+document.getElementById('overlay').addEventListener('click', closeDrawer);
+document.getElementById('drawerCheckout').addEventListener('click', closeDrawer);
+
+const tabs = document.querySelectorAll('.tab');
+let mode = 'household';
+tabs.forEach(t => t.addEventListener('click', () => {
+  tabs.forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  mode = t.dataset.mode;
+  document.getElementById('household-fields').style.display = mode === 'household' ? 'grid' : 'none';
+  document.getElementById('harvest-fields').style.display = mode === 'harvest' ? 'grid' : 'none';
+  runCalc();
+}));
+
+function closestMatch(litres){
+  let best = products[0], bestDiff = Infinity;
+  products.forEach(p => {
+    const diff = p.litres - litres;
+    const score = diff >= 0 ? diff : (litres - p.litres) * 3;
+    if (score < bestDiff){ bestDiff = score; best = p; }
+  });
+  return best;
+}
+
+function runCalc(){
+  let litres = 0, label = 'recommended minimum storage';
+  if (mode === 'household'){
+    const people = parseFloat(document.getElementById('people').value) || 0;
+    const days = parseFloat(document.getElementById('days').value) || 0;
+    const usage = parseFloat(document.getElementById('usage').value) || 0;
+    litres = people * days * usage;
+  } else {
+    const roof = parseFloat(document.getElementById('roof').value) || 0;
+    const rainfall = parseFloat(document.getElementById('rainfall').value) || 0;
+    litres = roof * rainfall * 0.8;
+    label = 'harvestable per average month';
+  }
+  litres = Math.max(0, Math.round(litres));
+  document.getElementById('litresNeeded').textContent = litres.toLocaleString() + ' L';
+  document.getElementById('litresLabel').textContent = label;
+  const match = closestMatch(litres || 500);
+  document.getElementById('matchName').textContent = match.name;
+  document.getElementById('matchPrice').textContent = 'from R' + match.price.toLocaleString();
+  const fillPct = Math.min(95, Math.max(10, (litres / 10000) * 100));
+  document.getElementById('gaugeFill').setAttribute('y', 3 + (58 * (1 - fillPct/100)));
+  document.getElementById('gaugeFill').setAttribute('height', 58 * (fillPct/100));
+}
+['people','days','usage','roof','rainfall'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('input', runCalc);
+});
+runCalc();
+
+document.querySelectorAll('.faq-item').forEach(item => {
+  const q = item.querySelector('.faq-q');
+  const a = item.querySelector('.faq-a');
+  if (item.classList.contains('open')) a.style.maxHeight = a.scrollHeight + 'px';
+  q.addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => { i.classList.remove('open'); i.querySelector('.faq-a').style.maxHeight = 0; });
+    if (!isOpen){ item.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; }
+  });
+});
+
+document.getElementById('quoteForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  document.getElementById('confirmBox').classList.add('show');
+  this.reset();
+});
+</script>
+</body>
+</html>
